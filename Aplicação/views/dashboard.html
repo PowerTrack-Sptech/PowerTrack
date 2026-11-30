@@ -5,8 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
     <title>PowerTrack | Dashboard</title>
     <link rel="icon" href="../assets/logo_dois.png" type="image/png">
 </head>
@@ -17,32 +15,28 @@
             <li>
                 <img src="../assets/logo.svg" alt="Logo PowerTrack">
             </li>
-            <li><a class="ativo" href="#"> <img src="../assets/ICONS_BRANCO/visao_geral.svg" alt="">Visão geral</a></li>
+            <li><a class="ativo" href="#"> <img src="../assets/ICONS_BRANCO/visao_geral.svg" alt="">Visão Geral</a></li>
             <li><a href="#"> <img src="../assets/ICONS_BRANCO/geradores.svg" alt="">Geradores</a></li>
             <li><a href="index_logado.html"><img src="../assets/ICONS_BRANCO/inicio.svg" alt="">Home</a></li>
             <li class="perfil-usuario">
-                <img 
-                class="perfil" 
-                src="../assets/logo_sptech_perfil.png"
-                alt="Logo da SPTech">
+                <img class="perfil" src="../assets/logo_sptech_perfil.png" alt="Logo da SPTech">
 
-                <p>     
+                <p>
                     USER 01<br>
                     SPTech
                 </p>
                 </p>
-            
-            <a href="index.html"> 
-                <img src="../assets/ICONS_BRANCO/logout.svg"
-                     alt="">Logout
-                    </a>
+
+                <a href="index.html">
+                    <img src="../assets/ICONS_BRANCO/logout.svg" alt="">Logout
+                </a>
             </li>
         </ul>
     </div>
 
     <main class="pagina">
         <div class="titulo-pagina">
-            <h1>Visão geral</h1>
+            <h1>Visão dos geradores empresa X</h1>
             <p>Monitoramento de combustível dos geradores</p>
         </div>
 
@@ -65,7 +59,7 @@
                 <div class="texto-cartao">
                     <h5>Estado crítico</h5>
                     <p class="numero">2</p>
-                    <p class="mensagem">28,58% do total</p>
+                    <p class="mensagem"><span class="porcentagem">28,58%</span> do total</p>
                 </div>
             </div>
 
@@ -76,7 +70,7 @@
                 <div class="texto-cartao">
                     <h5>Em atenção</h5>
                     <p class="numero">4</p>
-                    <p class="mensagem">57,16% do total</p>
+                    <p class="mensagem"><span class="porcentagem">57,16%</span> do total</p>
                 </div>
             </div>
 
@@ -87,7 +81,7 @@
                 <div class="texto-cartao">
                     <h5>Operando normalmente</h5>
                     <p class="numero">1</p>
-                    <p class="mensagem">14,29% do total</p>
+                    <p class="mensagem"><span class="porcentagem">14,29%</span> do total</p>
                 </div>
             </div>
 
@@ -99,151 +93,63 @@
                 <div class="cabecalho-tabela">
                     <p>Gerador</p>
                     <p>Local</p>
-                    <p class="titulo-leitura">Última Leitura</p>
+                    <p>Nível</p>
                     <p class="titulo-status">Status</p>
                 </div>
 
                 <div class="item-gerador">
-                    <a href="../views/tela_gerador.html"><p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador" href="../views/tela_gerador.html"> GER - 6</p></a>
+                    <a href="../views/tela_gerador.html">
+                        <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"
+                                href="../views/tela_gerador.html"> GER - 6</p>
+                    </a>
                     <p>Data Center Oliveira</p>
-                    <p class="minutos">15 min</p>
+                    <p class="nivel">21%</p>
                     <p class="alertas"><img src="../assets/ALERTAS/selo_critico.svg" alt=""></p>
                 </div>
 
                 <div class="item-gerador">
                     <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 3</p>
                     <p>Indústria Silva</p>
-                    <p class="minutos">25 min</p>
+                    <p class="nivel">25%</p>
                     <p class="alertas"><img src="../assets/ALERTAS/selo_critico.svg" alt=""></p>
                 </div>
 
                 <div class="item-gerador">
                     <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 5</p>
                     <p>Universidade SP</p>
-                    <p class="minutos">17 min</p>
+                    <p class="nivel">45%</p>
                     <p class="alertas"><img src="../assets/ALERTAS/selo_atencao.svg" alt=""></p>
                 </div>
 
                 <div class="item-gerador">
                     <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 7</p>
                     <p>Shopping Paulista</p>
-                    <p class="minutos">28 min</p>
+                    <p class="nivel">53%</p>
                     <p class="alertas"><img src="../assets/ALERTAS/selo_atencao.svg" alt=""></p>
                 </div>
 
                 <div class="item-gerador">
                     <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 2</p>
                     <p>Hospital Vida+</p>
-                    <p class="minutos">10 min</p>
+                    <p class="nivel">64%</p>
                     <p class="alertas"><img src="../assets/ALERTAS/selo_atencao.svg" alt=""></p>
                 </div>
 
                 <div class="item-gerador">
                     <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 4</p>
                     <p>Shopping Central</p>
-                    <p class="minutos">5 min</p>
+                    <p class="nivel">73%</p>
                     <p class="alertas"><img src="../assets/ALERTAS/selo_atencao.svg" alt=""></p>
                 </div>
 
                 <div class="item-gerador">
                     <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 1</p>
                     <p>Data Center Alpha</p>
-                    <p class="minutos">2 min</p>
+                    <p class="nivel">82%</p>
                     <p class="alertas"><img src="../assets/ALERTAS/selo_normal.svg" alt=""></p>
-                </div>
-
-            </div>
-
-            <div class="linha">
-                <div class="painel-grafico">
-                    <h3>Nível de Combustível por Gerador</h3>
-                    <div class="legenda">
-                        <div class="legenda-item">
-                            <div class="quadrado verde"></div>
-                            <span>Normal (76% ou mais)</span>
-                        </div>
-                        <div class="legenda-item">
-                            <div class="quadrado amarelo"></div>
-                            <span>Atenção (26% a 75%)</span>
-                        </div>
-                        <div class="legenda-item">
-                            <div class="quadrado vermelho"></div>
-                            <span>Crítico (25% ou menos)</span>
-                        </div>
-                    </div>
-                    <div class="espaco-grafico">
-                        <canvas id="graficoCombustivel"></canvas>
-                    </div>
                 </div>
             </div>
         </div>
     </main>
-
-    <script>
-        const ctx = document.getElementById('graficoCombustivel').getContext('2d');
-
-        new Chart(ctx, {
-            type: 'bar',
-            plugins: [ChartDataLabels],
-            data: {
-                labels: ['GER - 1', 'GER - 2', 'GER - 3', 'GER - 4', 'GER - 5', 'GER - 6', 'GER - 7'],
-                datasets: [{
-                    data: [82, 64, 25, 73, 45, 21, 53],
-                    borderWidth: 1,
-                    backgroundColor: [
-                        '#22A55B',
-                        '#F5B800',
-                        '#E5484D',
-                        '#F5B800',
-                        '#F5B800',
-                        '#E5484D',
-                        '#F5B800'
-                    ],
-                    borderRadius: 10,
-                },
-                
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    datalabels: {
-                        anchor: 'end',
-                        align: 'end',
-                        color: '#062454',
-                        font: {
-                            weight: 'bold'
-                        },
-                        formatter: function (valor) {
-                            return valor + '%';
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    },
-                    y: {
-                        grid: {
-                            display: true
-                        },
-                        beginAtZero: true,
-                        max: 100,
-                        ticks: {
-                            stepSize: 25
-                        }
-                    }
-                }
-            }
-        });
-    </script>
-
 </body>
-
 </html>
