@@ -19,11 +19,11 @@ const serial = async (
     // conexão com o banco de dados MySQL
     let poolBancoDados = mysql.createPool(
         {
-            host: 'localhost',
-            user: 'Usuario_geral',
-            password: 'urubu100@',
+           host: '10.18.33.20',
+            user: 'user_insert',
+            password: 'Urubu1@@',
             database: 'PowerTrack',
-            port: 3306
+            port: 3307
         }
     ).promise();
 
@@ -51,10 +51,36 @@ const serial = async (
     arduino.pipe(new serialport.ReadlineParser({ delimiter: '\r\n' })).on('data', async (data) => {
         console.log(data);
         const valores = data.split(';');
+
         const sensorDigital = parseInt(valores[1]);
-        const HC_SR04 = parseFloat(valores[0]);
+
+
+        let HC_SR04 = parseFloat(valores[0]);
 
         // armazena os valores dos sensores nos arrays correspondentes
+
+        if(HC_SR04 >= 780 && HC_SR04 > 0){
+            HC_SR04 -= 670
+        }
+        else if(HC_SR04 >= 680){
+            HC_SR04 -= 570
+        }
+        else if(HC_SR04 >= 580){
+            HC_SR04 -= 470
+        }
+        else if(HC_SR04 >= 480){
+            HC_SR04 -= 370
+        }
+        else if(HC_SR04 >= 380){
+            HC_SR04 -= 270
+        }
+        else if(HC_SR04 >= 280){
+            HC_SR04 -= 170
+        }
+        else if(HC_SR04 >= 180){
+            HC_SR04 -= 70
+        }
+
         valoresSensorAnalogico.push(HC_SR04);
         valoresSensorDigital.push(sensorDigital);
 
@@ -63,13 +89,13 @@ const serial = async (
 
             const sensor_simulado_01 = HC_SR04 + 10;
 
-            const sensor_simulado_02 = HC_SR04 - 25;
+            const sensor_simulado_02 = HC_SR04 + 25;
 
-            const sensor_simulado_03 = HC_SR04 - 40;
+            const sensor_simulado_03 = HC_SR04 + 10;
 
             const sensor_simulado_04 = HC_SR04 + 40;
 
-            const sensor_simulado_05 = HC_SR04 - 50;
+            const sensor_simulado_05 = HC_SR04 + 30;
 
             // este insert irá inserir os dados na tabela "medida"/
             await poolBancoDados.execute(
