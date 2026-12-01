@@ -96,7 +96,7 @@ INSERT INTO endereco (logradouro, numero, bairro, cidade, cep, fk_empresa) VALUE
 ('Avenida Universitária', '500', 'Butantã', 'São Paulo', '05508000', 5);
 
 INSERT INTO usuario (nome, sobrenome, email, senha, status_usuario, fk_empresa) VALUES 
-('João', 'Victor', 'joaovictor@gmail.com', 'Joao1234', 1, 1 );
+('Admin', 'teste', 'teste@gmail.com', 'Teste1234', 1, 1 );
 
 INSERT INTO gerador (nome, modelo, capacidade_tanque_litros, largura_tanque_cm, altura_tanque_cm, fk_empresa) VALUES
 ('GER - 01','VoltForce', 10000.00, 200.00, 200.00, 2),
@@ -146,6 +146,7 @@ INSERT INTO medida (data_medicao, distancia_cm, fk_sensor) VALUES
 
 -- CRIAÇÃO DAS VIEWS PARA API 
 
+-- SELECTS DA DASHBOARD GERAL 
 -- VIEW GERADORES MONITORADOS  
 CREATE VIEW vw_geradores_monitorados AS
 SELECT
@@ -155,7 +156,7 @@ SELECT
 FROM gerador g
 JOIN empresa e
     ON g.fk_empresa = e.id
-WHERE e.fk_empresa_fabricante = 1;
+WHERE e.fk_empresa_fabricante = ?;
 
 SELECT * FROM vw_geradores_monitorados;
 
@@ -247,3 +248,91 @@ LEFT JOIN vw_situacao_geradores sg
     ON gm.id = sg.idGerador;
 
 SELECT * FROM vw_listagem_geradores;
+
+
+
+-- SELECTS DA TELA GERADOR ESPECIFICO 
+
+CREATE VIEW vw_detalhes_geradores AS
+SELECT
+    g.id,
+    g.nome AS nomeGerador,
+    g.modelo,
+    g.capacidade_tanque_litros,
+    s.status_sensor,
+    s.data_instalacao_sensor,
+    
+	ROUND(
+        (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100,
+        2
+    ) AS percentualCombustivel,
+
+    CASE
+        WHEN m.id IS NULL THEN 'Sem leitura'
+        WHEN (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100 <= 25
+            THEN 'Crítico'
+        WHEN (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100 <= 75
+            THEN 'Atenção'
+        ELSE 'Normal'
+    END AS statusCombustivel,
+
+    e.nome_fantasia AS nomeEmpresa,
+	en.logradouro,
+    en.numero,
+    en.bairro,
+    en.cidade,
+	TIMESTAMPDIFF(
+    MINUTE,
+    m.data_medicao,
+    NOW()
+) AS minutosDesdeUltimaLeitura
+
+FROM gerador g
+JOIN empresa e
+    ON g.fk_empresa = e.id
+LEFT JOIN endereco en
+    ON en.fk_empresa = e.id
+LEFT JOIN sensor s
+    ON s.fk_gerador = g.id
+LEFT JOIN medida m
+    ON m.fk_sensor = s.id
+    AND m.data_medicao = (
+        SELECT MAX(m2.data_medicao)
+        FROM medida m2
+        WHERE m2.fk_sensor = s.id
+    )
+WHERE g.id = ?;
+
+SELECT * FROM vw_detalhes_geradores;
+
+-- SELECT PARA ULTIMAS LEITURAS 
+CREATE VIEW vw_ultimas_leituras AS
+SELECT
+    g.id AS idGerador,
+    g.nome AS nomeGerador,
+    m.id AS idMedicao,
+    m.data_medicao AS dataMedicao,
+
+    ROUND(
+        (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100,
+        2
+    ) AS percentualCombustivel,
+
+    CASE
+        WHEN (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100 <= 25
+            THEN 'Crítico'
+        WHEN (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100 <= 75
+            THEN 'Atenção'
+        ELSE 'Normal'
+    END AS statusCombustivel
+
+FROM medida m
+JOIN sensor s
+    ON m.fk_sensor = s.id
+JOIN gerador g
+    ON s.fk_gerador = g.id;
+    
+SELECT * FROM vw_ultimas_leituras
+WHERE idGerador = ?
+ORDER BY dataMedicao DESC LIMIT 6
+
