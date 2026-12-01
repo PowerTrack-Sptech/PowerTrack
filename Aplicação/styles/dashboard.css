@@ -28,7 +28,7 @@ a{
     padding: 0;
     list-style: none;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 10px;
 }
 
@@ -52,6 +52,8 @@ a{
     font-size: 18px;
     text-decoration: none;
     font-weight: bold;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .menu a:hover {
@@ -66,6 +68,8 @@ a{
     text-align: left;
     width: 100%;
     font-size: 13px;
+    display: flex;
+    justify-content: center;
 }
 
 .menu li img {
