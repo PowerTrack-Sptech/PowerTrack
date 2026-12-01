@@ -93,9 +93,11 @@ const serial = async (
 
             const sensor_simulado_03 = HC_SR04 + 10;
 
+
             const sensor_simulado_04 = HC_SR04 + 40;
 
             const sensor_simulado_05 = HC_SR04 + 30;
+
 
             // este insert irá inserir os dados na tabela "medida"/
             await poolBancoDados.execute(
@@ -122,17 +124,7 @@ const serial = async (
             );
             console.log("valores inseridos no banco: ", sensor_simulado_03);
 
-            await poolBancoDados.execute(
-                'INSERT INTO medida (distancia_cm,  fk_sensor ) VALUES (?, ?)',
-                [sensor_simulado_04, 5]
-            );
-            console.log("valores inseridos no banco: ", sensor_simulado_04);
 
-            await poolBancoDados.execute(
-                'INSERT INTO medida (distancia_cm,  fk_sensor ) VALUES (?, ?)',
-                [sensor_simulado_05, 6]
-            );
-            console.log("valores inseridos no banco: ", sensor_simulado_05);
 
         }
 
