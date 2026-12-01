@@ -27,7 +27,7 @@ CREATE TABLE usuario (
 	CONSTRAINT chk_usuario_empresa
     FOREIGN KEY (fk_empresa)
     REFERENCES empresa(id)
-);
+); 
 
 CREATE TABLE endereco (
 	id INT AUTO_INCREMENT PRIMARY KEY,
@@ -81,170 +81,135 @@ CREATE TABLE medida (
 
 -- INSERINDO DADOS NAS TABELAS 
 
-INSERT INTO usuario (nome, sobrenome, email, senha, status_usuario, fk_empresa) VALUES 
-('João', 'Victor', 'joaovictor@gmail.com', 'Joao1234', 1, 1 );
-
 INSERT INTO empresa (nome_fantasia, cnpj, email, telefone_empresa, codigo_empresa, fk_empresa_fabricante) VALUES 
 ('Data Center Alpha','67283849000198', 'datacenteralpha@gmail.com', '11973625364', '77890651', NULL),
 ('Hospital Vida+', '24873281000175', 'hospitalvida@gmail.com', '11928352182', '28970985', 1),
-('Industria Silva', '36278329000123', 'industriasilva@gmail.com', '11987378001', '12567680', NULL),
 ('Shopping Central', '26137895000177', 'shoppingcentral@gmail.com', '11987886576', '51278642', 1),
-('Universidade São Paulo', '76243547000197', 'universidadesp@gmail.com', '11924351167', '78329045', 3),
-('Data Center Oliveira', '33459087000155', 'datacenteroliveira@gmail.com', '11985429099', '12386258', NULL),
-('Shopping Paulista', '23775668000139', 'shoppingpaulista@gmail.com', '11988045865', '87538426', 6);
+('Universidade São Paulo', '76243547000197', 'universidadesp@gmail.com', '11924351167', '78329045', 1),
+('Shopping Paulista', '23775668000139', 'shoppingpaulista@gmail.com', '11988045865', '87538426', 1);
 
-INSERT INTO gerador (nome, modelo, capacidade_tanque_litros, largura_tanque_cm, profundidade_tanque_cm, altura_tanque_cm, fk_empresa) VALUES
-('GER - 01','VoltForce', 10000.00, 200.00, 200.00, 250.00, 1),
-('GER - 02','VoltForce', 5000.00, 160.00, 160.00, 200.00, 2),
-('GER - 03','VoltForce', 8000.00, 200.00, 200.00, 200.00, 3),
-('GER - 04','VoltForce', 6000.00, 180.00, 180.00, 200.00, 4),
-('GER - 05','VoltForce', 3000.00, 150.00, 150.00, 150.00, 5),
-('GER - 06','VoltForce', 12000.00, 200.00, 200.00, 300.00, 6),
-('GER - 07','VoltForce', 4000.00, 160.00, 160.00, 160.00, 7);
+INSERT INTO endereco (logradouro, numero, bairro, cidade, cep, fk_empresa) VALUES
+('Avenida Paulista', '1500', 'Bela Vista', 'São Paulo', '01310200', 1),
+('Rua das Flores', '245', 'Centro', 'Santo André', '09010120', 2),
+('Avenida Industrial', '850', 'Campestre', 'Santo André', '09080510', 3),
+('Rua do Comércio', '1200', 'Centro', 'São Bernardo do Campo', '09710100', 4),
+('Avenida Universitária', '500', 'Butantã', 'São Paulo', '05508000', 5);
+
+INSERT INTO usuario (nome, sobrenome, email, senha, status_usuario, fk_empresa) VALUES 
+('João', 'Victor', 'joaovictor@gmail.com', 'Joao1234', 1, 1 );
+
+INSERT INTO gerador (nome, modelo, capacidade_tanque_litros, largura_tanque_cm, altura_tanque_cm, fk_empresa) VALUES
+('GER - 01','VoltForce', 10000.00, 200.00, 200.00, 2),
+('GER - 02','VoltForce', 5000.00, 160.00, 160.00, 3),
+('GER - 03','VoltForce', 8000.00, 200.00, 200.00, 4),
+('GER - 04','VoltForce', 6000.00, 180.00, 180.00, 5);
 
 INSERT INTO sensor (modelo, data_instalacao_sensor, status_sensor, fk_gerador) VALUES 
 ('HC-SR04','2026-10-01','Ativo',1),
 ('HC-SR04','2026-10-02','Ativo',2),
 ('HC-SR04','2026-10-03','Ativo',3),
-('HC-SR04','2026-10-04','Ativo',4),
-('HC-SR04','2026-10-05','Ativo',5),
-('HC-SR04','2026-10-06','Ativo',6),
-('HC-SR04','2026-10-07','Ativo',7);
+('HC-SR04','2026-10-04','Ativo',4);
 
--- Distância medida = altura do tanque × (1 − percentual de combustível)
--- O percentual precisa ser convertido para decimal. Por exemplo, 82% vira 0.82.
+-- CRIAÇÃO DAS VIEWS PARA API 
 
--- SELECTS DA DASHBOARD 
-
--- Listar os geradores e suas empresas
+-- VIEW GERADORES MONITORADOS  
+CREATE VIEW vw_geradores_monitorados AS
 SELECT
-    gerador.id AS gerador,
-    gerador.modelo AS modelo_gerador,
-    empresa.nome_fantasia AS nome_empresa
-FROM gerador
-JOIN empresa ON gerador.fk_empresa = empresa.id;
-    
--- Mostrar a ultima leitura de cada sensor
-SELECT 
-    sensor.id AS sensor, 
-    sensor.modelo_sensor AS modelo_sensor,
-    medida.distancia_cm AS medicao,
-    medida.data_medicao AS data_medicao
-FROM sensor
-JOIN medida ON sensor.id = medida.fk_sensor
-WHERE medida.data_medicao = (
-    SELECT MAX(m2.data_medicao)
-    FROM medida m2
-    WHERE m2.fk_sensor = sensor.id
-);
+    g.id,
+    g.nome AS nomeGerador,
+    e.nome_fantasia AS nomeEmpresa
+FROM gerador g
+JOIN empresa e
+    ON g.fk_empresa = e.id
+WHERE e.fk_empresa_fabricante = 1;
 
--- KPI: geradores monitorados
-SELECT
-    CONCAT('Total de geradores monitorados: ',COUNT(*)) AS Geradores_Monitorados
-FROM gerador;
+SELECT * FROM vw_geradores_monitorados;
 
--- Juntando os dados para a dashboard
+
+-- VIEW KPI TOTAL_GERADORES
+CREATE VIEW vw_total_geradores AS
+SELECT COUNT(*) AS totalGeradores
+FROM vw_geradores_monitorados;
+
+SELECT * FROM vw_total_geradores;
+
+
+-- VIEW PARA SITUAÇÃO DOS GERADORES 
+CREATE VIEW vw_situacao_geradores AS
 SELECT
-	gerador.id AS id_gerador,
-    empresa.nome_fantasia AS nome_empresa,
-    medida.data_medicao AS ultima_leitura,
-    sensor.id AS id_sensor,
+    g.id AS idGerador,
+    g.nome AS nomeGerador,
+    e.nome_fantasia AS nomeEmpresa,
 
     ROUND(
-        (
-            (gerador.altura_tanque_cm - medida.distancia_cm) / gerador.altura_tanque_cm
-        ) * 100, 
-        0
-    ) AS percentual_combustivel,
+        (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100,
+        2
+    ) AS percentualCombustivel,
 
     CASE
-        WHEN ((gerador.altura_tanque_cm - medida.distancia_cm) / gerador.altura_tanque_cm) * 100 > 75
-		THEN 'Normal'
-		WHEN ((gerador.altura_tanque_cm - medida.distancia_cm) / gerador.altura_tanque_cm) * 100 > 25
-		THEN 'Atenção'
-		ELSE 'Crítico'
-    END AS status_combustivel
+        WHEN (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100 <= 25
+            THEN 'Crítico'
+        WHEN (1 - (m.distancia_cm / g.altura_tanque_cm)) * 100 <= 75
+            THEN 'Atenção'
+        ELSE 'Normal'
+    END AS statusCombustivel
 
-FROM empresa
-JOIN gerador ON empresa.id = gerador.fk_empresa
-JOIN sensor ON gerador.id = sensor.fk_gerador
-JOIN medida ON sensor.id = medida.fk_sensor
+FROM gerador g
+JOIN empresa e
+    ON g.fk_empresa = e.id
+JOIN sensor s
+    ON s.fk_gerador = g.id
+JOIN medida m
+    ON m.fk_sensor = s.id
 
-WHERE medida.data_medicao = (
-    SELECT MAX(m2.data_medicao)
-    FROM medida m2
-    WHERE m2.fk_sensor = sensor.id
-) ORDER BY sensor.id;
+WHERE e.fk_empresa_fabricante = 1
+  AND s.status_sensor = 'Ativo'
+  AND m.data_medicao = (
+      SELECT MAX(m2.data_medicao)
+      FROM medida m2
+      WHERE m2.fk_sensor = s.id
+  );
+  
+SELECT * FROM vw_situacao_geradores;
 
--- Select da kpi para o resumo do gerador 
+
+-- VIEW KPI CRITICOS
+CREATE VIEW vw_total_criticos AS
+SELECT COUNT(*) AS totalCriticos
+FROM vw_situacao_geradores
+WHERE statusCombustivel = 'Crítico';
+
+SELECT * FROM vw_total_criticos;
+
+
+-- VIEW KPI ATENÇÃO
+CREATE VIEW vw_total_atencao AS
+SELECT COUNT(*) AS totalAtencao
+FROM vw_situacao_geradores
+WHERE statusCombustivel = 'Atenção';
+
+SELECT * FROM vw_total_atencao;
+
+DROP VIEW vw_total_normais;
+-- VIEW KPI NORMAL
+CREATE VIEW vw_total_normais AS
+SELECT COUNT(*) AS totalNormais
+FROM vw_situacao_geradores
+WHERE statusCombustivel = 'Normal';
+
+SELECT * FROM vw_total_normais;
+
+
+-- VIEW LISTAGEM DOS GERADORES TABELA DASHBOARD
+CREATE VIEW vw_listagem_geradores AS
 SELECT
-    gerador.id AS id_gerador,
-    empresa.nome_fantasia AS nome_empresa,
-    gerador.modelo AS modelo_gerador,
-    gerador.capacidade_tanque_litros AS capacidade_tanque,
-    sensor.status_sensor AS status_sensor,
-    sensor.data_instalacao_sensor AS instalacao_sensor,
-    endereco.logradouro,
-    endereco.numero,
-    endereco.bairro,
-    endereco.cidade,
-    medida.data_medicao AS ultima_leitura,
+    gm.id,
+    gm.nomeGerador,
+    gm.nomeEmpresa,
+    sg.percentualCombustivel,
+    sg.statusCombustivel
+FROM vw_geradores_monitorados gm
+LEFT JOIN vw_situacao_geradores sg
+    ON gm.id = sg.idGerador;
 
-    ROUND(
-        ((gerador.altura_tanque_cm - medida.distancia_cm) / gerador.altura_tanque_cm) * 100,
-        0
-    ) AS percentual_combustivel,
-
-    CASE
-        WHEN ((gerador.altura_tanque_cm - medida.distancia_cm) / gerador.altura_tanque_cm) * 100 > 75
-		THEN 'Normal'
-        WHEN ((gerador.altura_tanque_cm - medida.distancia_cm) / gerador.altura_tanque_cm) * 100 > 25
-		THEN 'Atenção'
-        ELSE 'Crítico'
-    END AS status_combustivel
-FROM gerador
-JOIN empresa ON gerador.fk_empresa = empresa.id
-JOIN endereco ON empresa.id = endereco.fk_empresa
-JOIN sensor ON gerador.id = sensor.fk_gerador
-JOIN medida ON sensor.id = medida.fk_sensor
-
-WHERE gerador.id = 6
-AND medida.data_medicao = (
-    SELECT MAX(m2.data_medicao)
-    FROM medida m2
-    WHERE m2.fk_sensor = sensor.id
-);
-
--- Select do histórico para o gráfico
-SELECT
-    medida.data_medicao,
-    ROUND(
-        ((gerador.altura_tanque_cm - medida.distancia_cm) / gerador.altura_tanque_cm) * 100,
-        0
-    ) AS percentual_combustivel
-FROM gerador
-JOIN sensor ON gerador.id = sensor.fk_gerador
-JOIN medida ON sensor.id = medida.fk_sensor
-WHERE gerador.id = 6
-ORDER BY medida.data_medicao ASC;
-
--- Select dos alertas recentes 
-SELECT
-    alerta.data_alerta AS data_alerta,
-    gerador.id AS id_gerador,
-    alerta.tipo_alerta AS tipo_alerta,
-    ROUND(
-        ((gerador.altura_tanque_cm - medida.distancia_cm) / gerador.altura_tanque_cm) * 100,
-        0
-    ) AS percentual_combustivel
-FROM alerta
-JOIN gerador ON alerta.fk_gerador = gerador.id
-JOIN sensor ON gerador.id = sensor.fk_gerador
-JOIN medida ON sensor.id = medida.fk_sensor
-WHERE gerador.id = 6
-AND medida.data_medicao = (
-    SELECT MAX(m2.data_medicao)
-    FROM medida m2
-    WHERE m2.fk_sensor = sensor.id
-)
-ORDER BY alerta.data_alerta DESC;
+SELECT * FROM vw_listagem_geradores;
