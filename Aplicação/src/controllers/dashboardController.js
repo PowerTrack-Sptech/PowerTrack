@@ -76,5 +76,9 @@ function listarGeradores(req, res) {
 }
 
 module.exports = {
-    listarIndicadores
+    contarGeradores,
+    contarCriticos,
+    contarAtencao,
+    contarNormal,
+    listarGeradores
 }
