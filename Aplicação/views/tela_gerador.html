@@ -184,6 +184,12 @@
     <script>
 
        
+        function buscarDetalhes(idGerador) {
+            fetch(`/telaGerador/detalhes/${idGerador}`,{
+                method: "GET"
+            })
+        }
+
         const ct = document.getElementById('combustivelIndividual');
 
         new Chart(ct, {
