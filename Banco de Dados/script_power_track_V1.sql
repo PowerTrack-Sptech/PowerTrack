@@ -67,6 +67,7 @@ CREATE TABLE sensor (
 	CONSTRAINT chk_sensor_gerador
 	FOREIGN KEY (fk_gerador)
 	REFERENCES gerador(id)
+    ON DELETE CASCADE
 );
 
 CREATE TABLE medida (
@@ -77,6 +78,7 @@ CREATE TABLE medida (
   	CONSTRAINT chk_medidas_sensor
 	FOREIGN KEY (fk_sensor)
 	REFERENCES sensor(id)
+    ON DELETE CASCADE
 );
 
 -- INSERINDO DADOS NAS TABELAS 
@@ -326,8 +328,9 @@ FROM medida m
 JOIN sensor s
     ON m.fk_sensor = s.id
 JOIN gerador g
-    ON s.fk_gerador = g.id
-    ORDER BY dataMedicao DESC LIMIT 6;
+    ON s.fk_gerador = g.id;
     
-SELECT * FROM vw_ultimas_leituras;
-
+SELECT * FROM vw_ultimas_leituras
+ ORDER BY dataMedicao DESC LIMIT 6;
+ 
+ SHOW CREATE VIEW vw_detalhes_geradores;
