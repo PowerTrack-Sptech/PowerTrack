@@ -155,8 +155,7 @@ SELECT
     e.nome_fantasia AS nomeEmpresa
 FROM gerador g
 JOIN empresa e
-    ON g.fk_empresa = e.id
-WHERE e.fk_empresa_fabricante = ?;
+    ON g.fk_empresa = e.id;
 
 SELECT * FROM vw_geradores_monitorados;
 
@@ -197,7 +196,6 @@ JOIN sensor s
 JOIN medida m
     ON m.fk_sensor = s.id
 
-WHERE e.fk_empresa_fabricante = 1
   AND s.status_sensor = 'Ativo'
   AND m.data_medicao = (
       SELECT MAX(m2.data_medicao)
@@ -225,7 +223,6 @@ WHERE statusCombustivel = 'Atenção';
 
 SELECT * FROM vw_total_atencao;
 
-DROP VIEW vw_total_normais;
 -- VIEW KPI NORMAL
 CREATE VIEW vw_total_normais AS
 SELECT COUNT(*) AS totalNormais
@@ -300,8 +297,7 @@ LEFT JOIN medida m
         SELECT MAX(m2.data_medicao)
         FROM medida m2
         WHERE m2.fk_sensor = s.id
-    )
-WHERE g.id = ?;
+    );
 
 SELECT * FROM vw_detalhes_geradores;
 
@@ -330,9 +326,8 @@ FROM medida m
 JOIN sensor s
     ON m.fk_sensor = s.id
 JOIN gerador g
-    ON s.fk_gerador = g.id;
+    ON s.fk_gerador = g.id
+    ORDER BY dataMedicao DESC LIMIT 6;
     
-SELECT * FROM vw_ultimas_leituras
-WHERE idGerador = ?
-ORDER BY dataMedicao DESC LIMIT 6
+SELECT * FROM vw_ultimas_leituras;
 
