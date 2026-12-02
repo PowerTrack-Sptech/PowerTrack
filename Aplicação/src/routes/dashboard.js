@@ -6,7 +6,7 @@
     // router.get("/listarIndicadores", function (req, res) {
     //     dashboardController.listarIndicadores(req, res)
     // })
-g
+
     router.get("/contarGeradores", function (req, res) {
         dashboardController.contarGeradores(req, res);
     });

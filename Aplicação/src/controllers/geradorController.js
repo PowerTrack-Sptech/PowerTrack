@@ -1,22 +1,21 @@
-var geradorModel = require("../models/geradorModel");
-function listar(req, res) {
-  geradorModel.listar().then((resultado) => {
-    res.status(200).json(resultado);
-  });
-}
+var geradorModel = require("../models/geradorModels");
 
 function cadastrar(req, res) {
-  var descricao = req.body.descricao;
-  var idUsuario = req.body.idUsuario;
+  var nome = req.body.nome;
+  var modelo = req.body.modelo;
+  var modelo = req.body.modelo;
+  var modelo = req.body.modelo;
+  var modelo = req.body.modelo;
+  
 
-  if (descricao == undefined) {
-    res.status(400).send("descricao está undefined!");
-  } else if (idUsuario == undefined) {
-    res.status(400).send("idUsuario está undefined!");
+  if (nome == undefined) {
+    res.status(400).send("nome está undefined!");
+  } else if (modelo == undefined) {
+    res.status(400).send("modelo está undefined!");
   } else {
 
 
-    aquarioModel.cadastrar(descricao, idUsuario)
+    geradorModel.cadastrar(nome, modelo)
       .then((resultado) => {
         res.status(201).json(resultado);
       }
@@ -32,6 +31,5 @@ function cadastrar(req, res) {
 }
 
 module.exports ={
-    listar,
     cadastrar
 }

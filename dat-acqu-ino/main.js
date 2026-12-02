@@ -93,7 +93,6 @@ const serial = async (
 
             const sensor_simulado_03 = HC_SR04 + 10;
 
-
             const sensor_simulado_04 = HC_SR04 + 40;
 
             const sensor_simulado_05 = HC_SR04 + 30;
