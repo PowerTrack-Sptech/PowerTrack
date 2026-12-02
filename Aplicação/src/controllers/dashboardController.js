@@ -47,6 +47,13 @@ function contarGeradores(req, res) {
         });
 }
 
+function contarLeituras(req,res) {
+    dashboardModel.contarLeituras()
+        .then(function (resultado) {
+            res.status(200).json(resultado);
+        });
+}
+
 function contarCriticos(req, res) {
     dashboardModel.contarCriticos()
         .then(function (resultado) {
@@ -77,6 +84,7 @@ function listarGeradores(req, res) {
 
 module.exports = {
     contarGeradores,
+    contarLeituras,
     contarCriticos,
     contarAtencao,
     contarNormal,

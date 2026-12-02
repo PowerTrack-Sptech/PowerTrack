@@ -16,7 +16,8 @@
                 <img class="logo" src="../assets/logo.svg" alt="Logo PowerTrack">
             </li>
             <li><a class="ativo" href="#"> <img src="../assets/ICONS_BRANCO/visao_geral.svg" alt="">Visão Geral</a></li>
-            <li><a href="#"> <img src="../assets/ICONS_BRANCO/geradores.svg" alt="">Geradores</a></li>
+            <li><a href="cadastro_gerador.html"> <img src="../assets/ICONS_BRANCO/geradores.svg" alt="">Geradores</a>
+            </li>
             <li><a href="index_logado.html"><img src="../assets/ICONS_BRANCO/inicio.svg" alt="">Home</a></li>
             <li class="perfil-usuario">
                 <img class="perfil" src="../assets/logo_sptech_perfil.png" alt="Logo da SPTech">
@@ -47,7 +48,9 @@
                 <div class="texto-cartao">
                     <h5>Geradores monitorados</h5>
                     <p class="numero" id="totalGeradores">0</p>
-                    <p class="mensagem">+3 desde o último mês</p>
+                    <p class="mensagem">
+                        <span id="totalLeituras">0</span> leituras realizadas
+                    </p>
                 </div>
             </div>
 
@@ -58,7 +61,7 @@
                 <div class="texto-cartao">
                     <h5>Estado crítico</h5>
                     <p class="numero" id="totalCriticos">0</p>
-                    <p class="mensagem"><span class="porcentagem">28,58%</span> do total</p>
+                    <p class="mensagem"><span class="porcentagem" id="porcentagemCriticos">0%</span> do total</p>
                 </div>
             </div>
 
@@ -69,7 +72,7 @@
                 <div class="texto-cartao">
                     <h5>Em atenção</h5>
                     <p class="numero" id="totalAtencao">0</p>
-                    <p class="mensagem"><span class="porcentagem">57,16%</span> do total</p>
+                    <p class="mensagem"><span class="porcentagem" id="porcentagemAtencao">0%</span> do total</p>
                 </div>
             </div>
 
@@ -80,7 +83,7 @@
                 <div class="texto-cartao">
                     <h5>Operando normalmente</h5>
                     <p class="numero" id="totalNormais">0</p>
-                    <p class="mensagem"><span class="porcentagem">14,29%</span> do total</p>
+                    <p class="mensagem"><span class="porcentagem" id="porcentagemNormais">0%</span> do total</p>
                 </div>
             </div>
 
@@ -96,134 +99,109 @@
                     <p class="titulo-status">Status</p>
                 </div>
 
-                <div class="item-gerador">
-                    <a href="tela_gerador.html">
-                        <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 6</p>
-                    </a>
-                    <p>Data Center Oliveira</p>
-                    <p class="nivel">
-                        <span class="barra">
-                            <span class="preenchimento vermelho" style="width: 21%;"></span>
-                        </span>
-                        <span>21%</span>
-                    </p>
-                    <p class="alertas"><img src="../assets/ALERTAS/selo_critico.svg" alt=""></p>
-                </div>
+                <div class="lista-geradores" id="listaGeradores">
 
-                <div class="item-gerador">
-                    <a href="tela_gerador.html">
-                        <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 3</p>
-                    </a>
-                    <p>Indústria Silva</p>
-                    <p class="nivel">
-                        <span class="barra">
-                            <span class="preenchimento vermelho" style="width: 25%;"></span>
-                        </span>
-                        <span>25%</span>
-                    </p>
-                    <p class="alertas"><img src="../assets/ALERTAS/selo_critico.svg" alt=""></p>
-                </div>
-
-                <div class="item-gerador">
-                    <a href="tela_gerador.html">
-                        <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 5</p>
-                    </a>
-                    <p>Universidade SP</p>
-                    <p class="nivel">
-                        <span class="barra">
-                            <span class="preenchimento amarelo" style="width: 45%;"></span>
-                        </span>
-                        <span>45%</span>
-                    </p>
-                    <p class="alertas"><img src="../assets/ALERTAS/selo_atencao.svg" alt=""></p>
-                </div>
-
-                <div class="item-gerador">
-                    <a href="tela_gerador.html">
-                        <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 7</p>
-                    </a>
-                    <p>Shopping Paulista</p>
-                    <p class="nivel">
-                        <span class="barra">
-                            <span class="preenchimento amarelo" style="width: 53%;"></span>
-                        </span>
-                        <span>53%</span>
-                    </p>
-                    <p class="alertas"><img src="../assets/ALERTAS/selo_atencao.svg" alt=""></p>
-                </div>
-
-                <div class="item-gerador">
-                    <a href="tela_gerador.html">
-                        <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 2</p>
-                    </a>
-                    <p>Hospital Vida+</p>
-                    <p class="nivel">
-                        <span class="barra">
-                            <span class="preenchimento amarelo" style="width: 64%;"></span>
-                        </span>
-                        <span>64%</span>
-                    </p>
-                    <p class="alertas"><img src="../assets/ALERTAS/selo_atencao.svg" alt=""></p>
-                </div>
-
-                <div class="item-gerador">
-                    <a href="tela_gerador.html">
-                        <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 4</p>
-                    </a>
-                    <p>Shopping Central</p>
-                    <p class="nivel">
-                        <span class="barra">
-                            <span class="preenchimento amarelo" style="width: 73%;"></span>
-                        </span>
-                        <span>73%</span>
-                    </p>
-                    <p class="alertas"><img src="../assets/ALERTAS/selo_atencao.svg" alt=""></p>
-                </div>
-
-                <div class="item-gerador">
-                    <a href="tela_gerador.html">
-                        <p><img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador"> GER - 1</p>
-                    </a>
-                    <p>Data Center Alpha</p>
-                    <p class="nivel">
-                        <span class="barra">
-                            <span class="preenchimento verde" style="width: 82%;"></span>
-                        </span>
-                        <span>82%</span>
-                    </p>
-                    <p class="alertas"><img src="../assets/ALERTAS/selo_normal.svg" alt=""></p>
                 </div>
             </div>
         </div>
     </main>
+
     <script>
         fetch("/dashboard/contarGeradores")
             .then(function (resposta) {
-                resposta.json().then(function(dados){
+                resposta.json().then(function (dados) {
                     document.getElementById("totalGeradores").innerHTML = dados[0].totalGeradores
+                })
+            })
+
+        fetch("/dashboard/contarLeituras")
+            .then(function (resposta) {
+                resposta.json().then(function (dados) {
+                    document.getElementById("totalLeituras").innerHTML = dados[0].totalLeituras
                 })
             })
 
         fetch("/dashboard/contarCriticos")
             .then(function (resposta) {
-                resposta.json().then(function(dados){
+                resposta.json().then(function (dados) {
                     document.getElementById("totalCriticos").innerHTML = dados[0].totalCriticos
                 })
             })
 
         fetch("/dashboard/contarAtencao")
             .then(function (resposta) {
-                resposta.json().then(function(dados){
+                resposta.json().then(function (dados) {
                     document.getElementById("totalAtencao").innerHTML = dados[0].totalAtencao
                 })
             })
 
         fetch("/dashboard/contarNormal")
             .then(function (resposta) {
-                resposta.json().then(function(dados){
+                resposta.json().then(function (dados) {
                     document.getElementById("totalNormais").innerHTML = dados[0].totalNormais
                 })
             })
+
+        function listarGeradores() {
+            fetch("/dashboard/listarGeradores")
+                .then(function (resposta) {
+                    resposta.json().then(function (dados) {
+                        for (let i = 0; i < dados.length; i++) {
+
+                            let gerador = dados[i]
+
+                            let corStatus = ""
+                            let imagemStatus = ""
+
+                            if (gerador.statusCombustivel == "Crítico") {
+                                corStatus = "vermelho"
+                                imagemStatus = "../assets/ALERTAS/selo_critico.svg"
+                            } else if (gerador.statusCombustivel == "Atenção") {
+                                corStatus = "amarelo"
+                                imagemStatus = "../assets/ALERTAS/selo_atencao.svg"
+                            } else {
+                                corStatus = "verde"
+                                imagemStatus = "../assets/ALERTAS/selo_normal.svg"
+                            }
+
+                            let conteudo = `
+                                    <div class="item-gerador">
+                                        <a href="tela_gerador.html">
+                                            <p>
+                                                <img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador">
+                                                ${gerador.nomeGerador}
+                                            </p>
+                                        </a>
+
+                                        <p>${gerador.nomeEmpresa}</p>
+
+                                        <p class="nivel">
+                                            <span class="barra">
+                                                <span class="preenchimento ${corStatus}" style="width: ${gerador.percentualCombustivel}%;"></span>
+                                            </span>
+                                            <span>${Number(gerador.percentualCombustivel).toFixed(0)}%</span>
+                                        </p>
+                                        <p class="alertas">
+                                            <img src="${imagemStatus}" alt="Status do combustível">
+                                        </p>
+                                    </div>
+                                `;
+                            document.getElementById("listaGeradores").innerHTML += conteudo
+                        }
+
+                        let total = dados.length
+
+                        let porcentagemCriticos = (dados.filter(g => g.statusCombustivel == "Crítico").length / total) * 100
+                        let porcentagemAtencao = (dados.filter(g => g.statusCombustivel == "Atenção").length / total) * 100
+                        let porcentagemNormais = (dados.filter(g => g.statusCombustivel == "Normal").length / total) * 100
+                        document.getElementById("porcentagemCriticos").innerHTML = porcentagemCriticos.toFixed(2).replace(".", ",") + "%"
+                        document.getElementById("porcentagemAtencao").innerHTML = porcentagemAtencao.toFixed(2).replace(".", ",") + "%"
+                        document.getElementById("porcentagemNormais").innerHTML = porcentagemNormais.toFixed(2).replace(".", ",") + "%"
+                    })
+                })
+        }
+
+        listarGeradores()
     </script>
 </body>
 

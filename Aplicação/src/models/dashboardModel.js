@@ -8,6 +8,15 @@ function contarGeradores() {
     return database.executar(instrucaoSql);
 }
 
+function contarLeituras() {
+    var instrucaoSql = `
+    SELECT COUNT(*) AS totalLeituras
+    FROM medida;
+    `
+
+    return database.executar(instrucaoSql)
+}
+
 function contarCriticos() {
     var instrucaoSql = `
     SELECT * FROM vw_total_criticos;
@@ -43,6 +52,7 @@ function listarGeradores() {
 
 module.exports = {
     contarGeradores,
+    contarLeituras,
     contarCriticos,
     contarAtencao,
     contarNormal,

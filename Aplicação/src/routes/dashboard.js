@@ -11,6 +11,10 @@
         dashboardController.contarGeradores(req, res);
     });
 
+    router.get("/contarLeituras", function (req, res) {
+        dashboardController.contarLeituras(req, res);
+    });
+
     router.get("/contarCriticos", function (req, res) {
         dashboardController.contarCriticos(req, res);
     });
