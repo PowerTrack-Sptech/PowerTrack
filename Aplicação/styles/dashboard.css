@@ -365,3 +365,24 @@ a{
 .cartao-vermelho .porcentagem {
     color: #b30103;
 }
+
+.nivel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.barra {
+    width: 90px;
+    height: 10px;
+    background-color: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.preenchimento {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+}
