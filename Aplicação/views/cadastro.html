@@ -145,7 +145,8 @@
             })
         }).then(function (resposta) {
             if (resposta.ok) {
-                msg_senha.innerHTML = `<div class="senhaCerta">Cadastro efetuado com sucesso, ${nome}!</div>`;
+                msg_senha.innerHTML = `<div class="senhaCerta">Cadastro efetuado com sucesso, ${nome}!</div>`
+                window.location = "login.html";
             } else {
                 resposta.text().then(function (erro) {
                     msg_senha.innerHTML = `<div class="senha">${erro}</div>`;
