@@ -18,6 +18,7 @@ var app = express();
 
 var indexRouter = require("./Aplicação/src/routes/index");
 var usuarioRouter = require("./Aplicação/src/routes/usuario");
+var telaGeradorRouter = require("./Aplicação/src/routes/telaGerador");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -27,6 +28,7 @@ app.use(cors());
 
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
+app.use("/telaGerador", telaGeradorRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`
