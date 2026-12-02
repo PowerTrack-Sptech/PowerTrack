@@ -46,7 +46,7 @@
                 </div>
                 <div class="texto-cartao">
                     <h5>Geradores monitorados</h5>
-                    <p class="numero">7</p>
+                    <p class="numero" id="totalGeradores">0</p>
                     <p class="mensagem">+3 desde o último mês</p>
                 </div>
             </div>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="texto-cartao">
                     <h5>Estado crítico</h5>
-                    <p class="numero">2</p>
+                    <p class="numero" id="totalCriticos">0</p>
                     <p class="mensagem"><span class="porcentagem">28,58%</span> do total</p>
                 </div>
             </div>
@@ -68,7 +68,7 @@
                 </div>
                 <div class="texto-cartao">
                     <h5>Em atenção</h5>
-                    <p class="numero">4</p>
+                    <p class="numero" id="totalAtencao">0</p>
                     <p class="mensagem"><span class="porcentagem">57,16%</span> do total</p>
                 </div>
             </div>
@@ -79,7 +79,7 @@
                 </div>
                 <div class="texto-cartao">
                     <h5>Operando normalmente</h5>
-                    <p class="numero">1</p>
+                    <p class="numero" id="totalNormais">0</p>
                     <p class="mensagem"><span class="porcentagem">14,29%</span> do total</p>
                 </div>
             </div>
@@ -196,6 +196,35 @@
             </div>
         </div>
     </main>
+    <script>
+        fetch("/dashboard/contarGeradores")
+            .then(function (resposta) {
+                resposta.json().then(function(dados){
+                    document.getElementById("totalGeradores").innerHTML = dados[0].totalGeradores
+                })
+            })
+
+        fetch("/dashboard/contarCriticos")
+            .then(function (resposta) {
+                resposta.json().then(function(dados){
+                    document.getElementById("totalCriticos").innerHTML = dados[0].totalCriticos
+                })
+            })
+
+        fetch("/dashboard/contarAtencao")
+            .then(function (resposta) {
+                resposta.json().then(function(dados){
+                    document.getElementById("totalAtencao").innerHTML = dados[0].totalAtencao
+                })
+            })
+
+        fetch("/dashboard/contarNormal")
+            .then(function (resposta) {
+                resposta.json().then(function(dados){
+                    document.getElementById("totalNormais").innerHTML = dados[0].totalNormais
+                })
+            })
+    </script>
 </body>
 
 </html>
