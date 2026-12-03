@@ -1,21 +1,30 @@
 var geradorModel = require("../models/geradorModels");
 
 function cadastrar(req, res) {
-  var nome = req.body.nome;
-  var modelo = req.body.modelo;
-  var modelo = req.body.modelo;
-  var modelo = req.body.modelo;
-  var modelo = req.body.modelo;
+  var nome = req.body.nomeServer;
+  var modelo = req.body.modeloServer;
+  var capacidade = req.body.capacidadeServer;
+  var empresa = req.body.empresaServer;
+  var largura = req.body.larguraServer;
+  var altura = req.body.alturaServer;
+  
   
 
   if (nome == undefined) {
     res.status(400).send("nome está undefined!");
   } else if (modelo == undefined) {
     res.status(400).send("modelo está undefined!");
-  } else {
-
-
-    geradorModel.cadastrar(nome, modelo)
+  } else if (capacidade == undefined) {
+    res.status(400).send("capacidade está undefined!");
+  } else if (empresa == undefined) {
+    res.status(400).send("empresa está undefined!");
+  } else if (largura == undefined) {
+    res.status(400).send("largura está undefined!");
+  } else if (altura == undefined) {
+    res.status(400).send("altura está undefined!");
+  } 
+  else {
+    geradorModel.cadastrar(nome, modelo, capacidade, empresa, largura, altura)
       .then((resultado) => {
         res.status(201).json(resultado);
       }
@@ -30,6 +39,17 @@ function cadastrar(req, res) {
   }
 }
 
+function listar(req, res) {
+  geradorModel.listar().then((resultado) => {
+    res.status(200).json(resultado);
+  })
+   .catch(function (erro) {
+            console.log(erro);
+            res.status(500).send(erro.sqlMessage);
+  });;
+}
+
 module.exports ={
-    cadastrar
+    cadastrar,
+    listar
 }

@@ -166,36 +166,38 @@
                 tudoCerto = false
             }
 
-            for (let i = 0; i < listaGeradores.length; i++) {
-                if (tudoCerto == true && i != indiceEdicao && listaGeradores[i].nome.toLowerCase() == nome.toLowerCase()) {
-                    msg_gerador.innerHTML = `<div class="msg-erro">Já existe um gerador com esse nome!</div>`
-                    tudoCerto = false
-                }
-            }
-
+            
             if (tudoCerto == true) {
-                let gerador = {
-                    nome,
-                    modelo,
-                    capacidade,
-                    empresa,
-                    largura,
-                    altura
-                }
+               
+                fetch("/gerador/cadastroGerador", {
+                method: "POST",
+                headers: {
+                "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nomeServer: nome,
+                    modeloServer: modelo,
+                    capacidadeServer: capacidade,
+                    empresaServer: empresa,
+                    larguraServer: largura,
+                    alturaServer: altura
 
-                if (indiceEdicao == -1) {
-                    listaGeradores.push(gerador)
-                    msg_gerador.innerHTML = `<div class="msg-sucesso">Gerador ${nome} cadastrado com sucesso!</div>`
-                } else {
-                    listaGeradores[indiceEdicao] = gerador
-                    msg_gerador.innerHTML = `<div class="msg-sucesso">Gerador ${nome} atualizado com sucesso!</div>`
-                }
-
-                limparCampos()
-                atualizarSelect()
+            })
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                msg_gerador.innerHTML = `<div class="senhaCerta">Cadastro efetuado com sucesso, ${nome}!</div>`;
+            } else {
+                resposta.text().then(function (erro) {
+                msg_gerador.innerHTML = `<div class="senha">${erro}</div>`;
+                });
             }
-        }
-
+        }).catch(function (erro) {
+            console.log(erro);
+            msg_gerador.innerHTML = `<div class="senha">Houve um erro ao realizar o cadastro!</div>`;
+        });
+    }
+}
+    
         function editarGerador() {
             let posicao = slc_geradores.value
 
