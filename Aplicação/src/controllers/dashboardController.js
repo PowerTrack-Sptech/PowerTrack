@@ -1,6 +1,5 @@
 var dashboardModel = require("../models/dashboardModel")
 
-
 // function listarIndicadores(req, res) {
 //     let geradoresMonitorados 
 //     let geradoresCriticos
@@ -42,48 +41,42 @@ var dashboardModel = require("../models/dashboardModel")
 
 
 function contarGeradores(req, res) {
-    var idEmpresa = req.params.idEmpresa;
-    dashboardModel.contarGeradores(idEmpresa)
+    dashboardModel.contarGeradores()
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function contarLeituras(req,res) {
-    var idEmpresa = req.params.idEmpresa;
-    dashboardModel.contarLeituras(idEmpresa)
+    dashboardModel.contarLeituras()
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function contarCriticos(req, res) {
-    var idEmpresa = req.params.idEmpresa;
-    dashboardModel.contarCriticos(idEmpresa)
+    dashboardModel.contarCriticos()
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function contarAtencao(req, res) {
-    var idEmpresa = req.params.idEmpresa;
-    dashboardModel.contarAtencao(idEmpresa)
+    dashboardModel.contarAtencao()
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function contarNormal(req, res) {
-    var idEmpresa = req.params.idEmpresa;
-    dashboardModel.contarNormal(idEmpresa)
+    dashboardModel.contarNormal()
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function listarGeradores(req, res) {
-    var idEmpresa = req.params.idEmpresa;
-    dashboardModel.listarGeradores(idEmpresa)
+    dashboardModel.listarGeradores()
         .then(function (resultado) {
             res.status(200).json(resultado);
         });

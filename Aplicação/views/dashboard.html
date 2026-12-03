@@ -107,41 +107,38 @@
     </main>
 
     <script>
-
-        let idEmpresa = sessionStorage.ID_EMPRESA
-
         document.getElementById("tituloEmpresa").innerHTML =
             "Visão dos geradores " + sessionStorage.NOME_FANTASIA;
 
-        fetch("/dashboard/contarGeradores/" + idEmpresa)
+        fetch("/dashboard/contarGeradores")
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalGeradores").innerHTML = dados[0].totalGeradores
                 })
             })
 
-        fetch("/dashboard/contarLeituras/" + idEmpresa)
+        fetch("/dashboard/contarLeituras")
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalLeituras").innerHTML = dados[0].totalLeituras
                 })
             })
 
-        fetch("/dashboard/contarCriticos" + idEmpresa)
+        fetch("/dashboard/contarCriticos")
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalCriticos").innerHTML = dados[0].totalCriticos
                 })
             })
 
-        fetch("/dashboard/contarAtencao/" + idEmpresa)
+        fetch("/dashboard/contarAtencao")
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalAtencao").innerHTML = dados[0].totalAtencao
                 })
             })
 
-        fetch("/dashboard/contarNormal/" + idEmpresa)
+        fetch("/dashboard/contarNormal")
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalNormais").innerHTML = dados[0].totalNormais
@@ -149,7 +146,7 @@
             })
 
         function listarGeradores() {
-            fetch("/dashboard/listarGeradores/" + idEmpresa)
+            fetch("/dashboard/listarGeradores")
                 .then(function (resposta) {
                     resposta.json().then(function (dados) {
                         for (let i = 0; i < dados.length; i++) {
@@ -172,7 +169,7 @@
 
                             let conteudo = `
                                     <div class="item-gerador">
-                                        <a href="tela_gerador.html?idGerador=${gerador.id}">
+                                        <a href="tela_gerador.html">
                                             <p>
                                                 <img src="../assets/ICONS_AZUL/geradores.svg" alt="Gerador">
                                                 ${gerador.nomeGerador}

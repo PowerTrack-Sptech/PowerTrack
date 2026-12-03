@@ -1,63 +1,53 @@
 var database = require("../database/config");
 
-
-function contarGeradores(idEmpresa) {
+function contarGeradores() {
     var instrucaoSql = `
-    SELECT totalGeradores FROM vw_total_geradores
-    WHERE fk_empresa = ?;
-
+    SELECT * FROM vw_total_geradores;
     `;
 
-    return database.executar(instrucaoSql, [idEmpresa]);
+    return database.executar(instrucaoSql);
 }
 
-function contarLeituras(idEmpresa) {
+function contarLeituras() {
     var instrucaoSql = `
     SELECT COUNT(*) AS totalLeituras
-    FROM medida
-    WHERE fk_empresa = ?;
+    FROM medida;
+    `
 
-    `;
-
-    return database.executar(instrucaoSql, [idEmpresa])
+    return database.executar(instrucaoSql)
 }
 
-function contarCriticos(idEmpresa) {
+function contarCriticos() {
     var instrucaoSql = `
-    SELECT * FROM vw_total_criticos
-    WHERE fk_empresa = ?;
+    SELECT * FROM vw_total_criticos;
     `;
 
-    return database.executar(instrucaoSql, [idEmpresa]);
+    return database.executar(instrucaoSql);
 }
 
-function contarAtencao(idEmpresa) {
+function contarAtencao() {
     var instrucaoSql = `
-    SELECT * FROM vw_total_atencao
-    WHERE fk_empresa = ?;
+    SELECT * FROM vw_total_atencao;
     `;
 
-    return database.executar(instrucaoSql, [idEmpresa]);
+    return database.executar(instrucaoSql);
 }
 
-function contarNormal(idEmpresa) {
+function contarNormal() {
     var instrucaoSql = `
-    SELECT * FROM vw_total_normais
-    WHERE fk_empresa = ?;
+    SELECT * FROM vw_total_normais;
     `;
 
-    return database.executar(instrucaoSql, [idEmpresa]);
+    return database.executar(instrucaoSql);
 }
 
-function listarGeradores(idEmpresa) {
+function listarGeradores() {
     var instrucaoSql = `
     SELECT * FROM vw_listagem_geradores
-    ORDER BY percentualCombustivel ASC
-    WHERE fk_empresa = ?;
+    ORDER BY percentualCombustivel ASC;
     `;
 
-    return database.executar(instrucaoSql, [idEmpresa]);
-
+    return database.executar(instrucaoSql);
 }
 
 module.exports = {

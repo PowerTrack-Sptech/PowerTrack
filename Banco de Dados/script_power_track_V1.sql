@@ -1,4 +1,5 @@
 CREATE DATABASE PowerTrack;
+DROP DATABASE PowerTrack;
 
 USE PowerTrack;
 
@@ -81,14 +82,19 @@ CREATE TABLE medida (
     ON DELETE CASCADE
 );
 
--- INSERINDO DADOS NAS TABELAS 
+INSERT INTO empresa (nome_fantasia, cnpj, email, telefone_empresa, codigo_empresa, fk_empresa_fabricante) VALUES
+('Data Center 67', '11111111111111', 'batata@gmail.com', '11999999999', '11111111', NULL);
 
+
+
+-- INSERINDO DADOS NAS TABELAS 
 INSERT INTO empresa (nome_fantasia, cnpj, email, telefone_empresa, codigo_empresa, fk_empresa_fabricante) VALUES 
 ('Data Center Alpha','67283849000198', 'datacenteralpha@gmail.com', '11973625364', '77890651', NULL),
 ('Hospital Vida+', '24873281000175', 'hospitalvida@gmail.com', '11928352182', '28970985', 1),
 ('Shopping Central', '26137895000177', 'shoppingcentral@gmail.com', '11987886576', '51278642', 1),
 ('Universidade São Paulo', '76243547000197', 'universidadesp@gmail.com', '11924351167', '78329045', 1),
 ('Shopping Paulista', '23775668000139', 'shoppingpaulista@gmail.com', '11988045865', '87538426', 1);
+
 
 INSERT INTO endereco (logradouro, numero, bairro, cidade, cep, fk_empresa) VALUES
 ('Avenida Paulista', '1500', 'Bela Vista', 'São Paulo', '01310200', 1),
@@ -98,19 +104,22 @@ INSERT INTO endereco (logradouro, numero, bairro, cidade, cep, fk_empresa) VALUE
 ('Avenida Universitária', '500', 'Butantã', 'São Paulo', '05508000', 5);
 
 INSERT INTO usuario (nome, sobrenome, email, senha, status_usuario, fk_empresa) VALUES 
-('Admin', 'teste', 'teste@gmail.com', 'Teste1234', 1, 1 );
+('Admin', 'teste', 'teste@gmail.com', 'Teste1234', 1, 1 ),
+('Teste', 'admin', 'admin@gmail.com', 'Admin1234', 1, 1);
 
 INSERT INTO gerador (nome, modelo, capacidade_tanque_litros, largura_tanque_cm, altura_tanque_cm, fk_empresa) VALUES
-('GER - 01','VoltForce', 10000.00, 200.00, 200.00, 2),
-('GER - 02','VoltForce', 5000.00, 160.00, 160.00, 3),
-('GER - 03','VoltForce', 8000.00, 200.00, 200.00, 4),
-('GER - 04','VoltForce', 6000.00, 180.00, 180.00, 5);
+('GER - 01', 'VoltForce', 10000.00, 200.00, 200.00, 2),
+('GER - 02', 'VoltForce', 5000.00, 160.00, 160.00, 3),
+('GER - 03', 'VoltForce', 8000.00, 200.00, 200.00, 4),
+('GER - 04', 'VoltForce', 6000.00, 180.00, 180.00, 5);
+
 
 INSERT INTO sensor (modelo, data_instalacao_sensor, status_sensor, fk_gerador) VALUES 
 ('HC-SR04','2026-10-01','Ativo',1),
 ('HC-SR04','2026-10-02','Ativo',2),
 ('HC-SR04','2026-10-03','Ativo',3),
 ('HC-SR04','2026-10-04','Ativo',4);
+
 
 INSERT INTO medida (data_medicao, distancia_cm, fk_sensor) VALUES
 
@@ -145,6 +154,7 @@ INSERT INTO medida (data_medicao, distancia_cm, fk_sensor) VALUES
 ('2026-12-01 10:30:00', 43.20, 4), -- 76%
 ('2026-12-01 11:00:00', 46.80, 4), -- 74%
 ('2026-12-01 11:30:00', 48.60, 4); -- 73%
+
 
 -- CRIAÇÃO DAS VIEWS PARA API 
 
@@ -332,5 +342,3 @@ JOIN gerador g
     
 SELECT * FROM vw_ultimas_leituras
  ORDER BY dataMedicao DESC LIMIT 6;
- 
- SHOW CREATE VIEW vw_detalhes_geradores;
