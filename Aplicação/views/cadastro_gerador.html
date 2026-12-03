@@ -8,22 +8,21 @@
     <title>PowerTrack | Cadastro Gerador</title>
     <link rel="icon" href="../assets/logo_dois.png" type="image/png">
 </head>
+
 <body>
     <div class="cabecalho">
         <ul class="menu">
             <li>
                 <img src="../assets/logo.svg" alt="Logo PowerTrack">
             </li>
-            <li><a href="../views/dashboard.html"> <img src="../assets/ICONS_BRANCO/visao_geral.svg" alt="">Visão geral</a></li>
+            <li><a href="../views/dashboard.html"> <img src="../assets/ICONS_BRANCO/visao_geral.svg" alt="">Visão
+                    geral</a></li>
             <li><a class="ativo" href="#"> <img src="../assets/ICONS_BRANCO/geradores.svg" alt="">Geradores</a></li>
             <li><a href="index_logado.html"><img src="../assets/ICONS_BRANCO/inicio.svg" alt="">Home</a></li>
 
 
             <li class="perfil-usuario">
-                <img
-                class="perfil"
-                src="../assets/logo_sptech_perfil.png"
-                alt="Logo da SPTech">
+                <img class="perfil" src="../assets/logo_sptech_perfil.png" alt="Logo da SPTech">
 
                 <p>
                     USER 01<br>
@@ -31,10 +30,9 @@
                 </p>
                 </p>
 
-            <a href="index.html">
-                <img src="../assets/ICONS_BRANCO/logout.svg"
-                     alt="">Logout
-                    </a>
+                <a href="index.html">
+                    <img src="../assets/ICONS_BRANCO/logout.svg" alt="">Logout
+                </a>
             </li>
         </ul>
     </div>
@@ -97,7 +95,8 @@
 
             <div class="botao-cadastrar">
                 <button id="btn_cadastrar" onclick="cadastrarGerador()">Cadastrar</button>
-                <button class="botao-cancelar" id="btn_cancelar" style="display: none" onclick="cancelarEdicao()">Cancelar</button>
+                <button class="botao-cancelar" id="btn_cancelar" style="display: none"
+                    onclick="cancelarEdicao()">Cancelar</button>
             </div>
 
             <div id="msg_gerador"></div>
@@ -143,70 +142,109 @@
                 tudoCerto = false
             }
 
-            
-            if (tudoCerto == true) {
-                
-                fetch("/gerador/cadastroGerador", {
-                method: "POST",
-                headers: {
-                "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    nomeServer: nome,
-                    modeloServer: modelo,
-                    capacidadeServer: capacidade,
-                    empresaServer: empresa,
-                    larguraServer: largura,
-                    alturaServer: altura
 
-            })
-        }).then(function (resposta) {
-            if (resposta.ok) {
-                msg_gerador.innerHTML = `<div class="senhaCerta">Cadastro efetuado com sucesso, ${nome}!</div>`;
-                limparCampos();
-                listarGeradores();
-            } else {
-                resposta.text().then(function (erro) {
-                msg_gerador.innerHTML = `<div class="senha">${erro}</div>`;
+            if (tudoCerto == true && indiceEdicao != -1) {
+                atualizarGerador();
+                return;
+            }
+            if (tudoCerto == true) {
+
+                fetch("/gerador/cadastroGerador", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        nomeServer: nome,
+                        modeloServer: modelo,
+                        capacidadeServer: capacidade,
+                        empresaServer: empresa,
+                        larguraServer: largura,
+                        alturaServer: altura
+
+                    })
+                }).then(function (resposta) {
+                    if (resposta.ok) {
+                        msg_gerador.innerHTML = `<div class="senhaCerta">Cadastro efetuado com sucesso, ${nome}!</div>`;
+                        limparCampos();
+                        listarGeradores();
+                    } else {
+                        resposta.text().then(function (erro) {
+                            msg_gerador.innerHTML = `<div class="senha">${erro}</div>`;
+                        });
+                    }
+                }).catch(function (erro) {
+                    console.log(erro);
+                    msg_gerador.innerHTML = `<div class="senha">Houve um erro ao realizar o cadastro!</div>`;
                 });
             }
-        }).catch(function (erro) {
-            console.log(erro);
-            msg_gerador.innerHTML = `<div class="senha">Houve um erro ao realizar o cadastro!</div>`;
-        });
-    }
-}
-    function listarEmpresas() {
-    let idEmpresa = sessionStorage.ID_EMPRESA;
+        }
+        function listarEmpresas() {
+            let idEmpresa = sessionStorage.ID_EMPRESA;
 
-    console.log("ID da empresa fabricante:", idEmpresa);
+            console.log("ID da empresa fabricante:", idEmpresa);
 
-        fetch("/gerador/listarEmpresas/" + idEmpresa)
-        .then(function (resposta) {
-            if (resposta.ok) {
-                return resposta.json();
-            }
-        })
-        .then(function (empresas) {
-            console.log("Resultado do banco:", empresas);
-            let opcoes = '<option value="">Selecione uma empresa</option>';
+            fetch("/gerador/listarEmpresas/" + idEmpresa)
+                .then(function (resposta) {
+                    if (resposta.ok) {
+                        return resposta.json();
+                    }
+                })
+                .then(function (empresas) {
+                    console.log("Resultado do banco:", empresas);
+                    let opcoes = '<option value="">Selecione uma empresa</option>';
 
-            for (let i = 0; i < empresas.length; i++) {
+                    for (let i = 0; i < empresas.length; i++) {
 
-                opcoes += `
+                        opcoes += `
                     <option value="${empresas[i].id}">
                         ${empresas[i].nome_fantasia}
                     </option>
                 `;
-            }
+                    }
 
-            slc_empresa.innerHTML = opcoes;
+                    slc_empresa.innerHTML = opcoes;
 
-        })
-        .catch(function (erro) {
-            console.log(erro);
-        });
-}
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                });
+        }
+
+
+        let listaGeradores = [];
+
+        function listarGeradores() {
+            let idEmpresa = sessionStorage.ID_EMPRESA;
+            fetch("/gerador/listar/" + idEmpresa)
+                .then(function (resposta) {
+                    if (resposta.ok) {
+                        return resposta.json();
+                    }
+                })
+                .then(function (geradores) {
+
+                    listaGeradores = geradores;
+
+                    var opcoes = '<option value="">Selecione um gerador</option>';
+
+                    for (var i = 0; i < geradores.length; i++) {
+
+                        opcoes += `
+                    <option value="${i}">
+                        ${geradores[i].nome} - ${geradores[i].modelo}
+                    </option>
+                `;
+                    }
+
+                    slc_geradores.innerHTML = opcoes;
+
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                });
+        }
+
         function editarGerador() {
             let posicao = slc_geradores.value
 
@@ -214,13 +252,14 @@
                 msg_gerador.innerHTML = `<div class="msg-erro">Escolha um gerador na lista para editar!</div>`
             } else {
                 let gerador = listaGeradores[posicao]
+                console.log("Gerador selecionado:", gerador);
 
                 ipt_nome.value = gerador.nome
                 ipt_modelo.value = gerador.modelo
-                ipt_capacidade.value = gerador.capacidade
-                slc_empresa.value = gerador.empresa
-                ipt_largura.value = gerador.largura
-                ipt_altura.value = gerador.altura
+                ipt_capacidade.value = gerador.capacidade_tanque_litros
+                slc_empresa.value = gerador.fk_empresa
+                ipt_largura.value = gerador.largura_tanque_cm
+                ipt_altura.value = gerador.altura_tanque_cm
 
                 indiceEdicao = Number(posicao)
                 btn_cadastrar.innerHTML = "Salvar alterações"
@@ -229,56 +268,75 @@
                 msg_gerador.innerHTML = `<div class="msg-sucesso">Editando o gerador ${gerador.nome}.</div>`
             }
         }
+        function atualizarGerador() {
+            let id = listaGeradores[indiceEdicao].id;
 
-let listaGeradores = [];
+            let nome = ipt_nome.value;
+            let modelo = ipt_modelo.value;
+            let capacidade = ipt_capacidade.value;
+            let empresa = slc_empresa.value;
+            let largura = ipt_largura.value;
+            let altura = ipt_altura.value;
 
-function listarGeradores() {
-  let idEmpresa = sessionStorage.ID_EMPRESA;
-    fetch("/gerador/listar/" + idEmpresa)
-        .then(function (resposta) {
-            if (resposta.ok) {
-                return resposta.json();
-            }
-        })
-        .then(function (geradores) {
-
-            listaGeradores = geradores;
-
-            var opcoes = '<option value="">Selecione um gerador</option>';
-
-            for (var i = 0; i < geradores.length; i++) {
-
-                opcoes += `
-                    <option value="${i}">
-                        ${geradores[i].nome} - ${geradores[i].modelo}
-                    </option>
-                `;
-            }
-
-            slc_geradores.innerHTML = opcoes;
-
-        })
-        .catch(function (erro) {
-            console.log(erro);
-        });
-}
+            fetch("/gerador/editar/" + id, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nomeServer: nome,
+                    modeloServer: modelo,
+                    capacidadeServer: capacidade,
+                    empresaServer: empresa,
+                    larguraServer: largura,
+                    alturaServer: altura
+                })
+            })
+                .then(function (resposta) {
+                    if (resposta.ok) {
+                        msg_gerador.innerHTML = `<div class="msg-sucesso">Gerador ${nome} atualizado com sucesso!</div>`;
+                        limparCampos();
+                        listarGeradores();
+                    } else {
+                        resposta.text().then(function (erro) {
+                            msg_gerador.innerHTML = `<div class="msg-erro">${erro}</div>`;
+                        });
+                    }
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                });
+        }
 
 
         function excluirGerador() {
-            let posicao = slc_geradores.value
+            let posicao = slc_geradores.value;
 
             if (posicao == "") {
-                msg_gerador.innerHTML = `<div class="msg-erro">Escolha um gerador na lista para excluir!</div>`
+                msg_gerador.innerHTML = `<div class="msg-erro">Escolha um gerador na lista para excluir!</div>`;
             } else {
-                let nome = listaGeradores[posicao].nome
+                let gerador = listaGeradores[posicao];
 
-                if (confirm(`Deseja realmente excluir o gerador ${nome}?`)) {
-                    listaGeradores.splice(posicao, 1)
+                if (confirm(`Deseja realmente excluir o gerador ${gerador.nome}?`)) {
 
-                    limparCampos()
-                    atualizarSelect()
+                    fetch("/gerador/excluir/" + gerador.id, {
+                        method: "DELETE"
+                    })
+                        .then(function (resposta) {
+                            if (resposta.ok) {
+                                msg_gerador.innerHTML = `<div class="msg-sucesso">Gerador ${gerador.nome} excluído com sucesso!</div>`;
 
-                    msg_gerador.innerHTML = `<div class="msg-sucesso">Gerador ${nome} excluído com sucesso!</div>`
+                                limparCampos();
+                                listarGeradores();
+                            } else {
+                                resposta.text().then(function (erro) {
+                                    msg_gerador.innerHTML = `<div class="msg-erro">${erro}</div>`;
+                                });
+                            }
+                        })
+                        .catch(function (erro) {
+                            console.log(erro);
+                        });
                 }
             }
         }
@@ -288,8 +346,9 @@ function listarGeradores() {
             msg_gerador.innerHTML = ""
         }
 
-listarEmpresas();
-listarGeradores();
+        listarEmpresas();
+        listarGeradores();
     </script>
 </body>
+
 </html>

@@ -16,6 +16,9 @@ function listar(idEmpresa) {
         g.id,
         g.nome,
         g.modelo,
+        g.capacidade_tanque_litros,
+        g.largura_tanque_cm,
+        g.altura_tanque_cm,
         g.fk_empresa,
         e.nome_fantasia,
         e.fk_empresa_fabricante
@@ -38,10 +41,10 @@ function listarEmpresas(idEmpresa) {
     return database.executar(instrucaoSql,[idEmpresa]);
 }
 
-function excluirGerador(){
+function excluir(id){
  var instrucaoSql = `DELETE FROM gerador WHERE id = ?;`
  
-return database.executar(instrucaoSql);
+return database.executar(instrucaoSql, [id]);
 }
 
 function editar(id, nome, modelo, capacidade, largura, altura, empresa) {
@@ -66,5 +69,6 @@ module.exports = {
   cadastrar,
   listar,
   listarEmpresas,
-  editar
+  editar,
+  excluir
 }

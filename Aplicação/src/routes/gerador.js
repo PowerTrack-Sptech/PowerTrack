@@ -15,12 +15,12 @@ router.get("/listarEmpresas/:idEmpresa", function (req, res) {
     geradorController.listarEmpresas(req, res);
 });
 
-router.get("/excluir/:id", function (req, res) {
-    geradorController.excluirGerador(req, res);
+router.delete("/excluir/:id", function (req, res) {
+    geradorController.excluir(req, res);
 });
 
 router.put("/editar/:id", function (req, res) {
-    geradorController.editarGerador(req, res);
+    geradorController.editar(req, res);
 });
 
 
