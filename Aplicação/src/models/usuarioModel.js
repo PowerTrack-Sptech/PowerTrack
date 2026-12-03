@@ -5,9 +5,18 @@ function autenticar(email, senha) {
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Verificando login:", email, senha)
 
     var instrucaoSql = `
-        SELECT id, nome, sobrenome, email, fk_empresa, status_usuario
-        FROM usuario
-        WHERE email = ? AND senha = ?;
+        SELECT
+            u.id,
+            u.nome,
+            u.sobrenome,
+            u.email,
+            u.fk_empresa,
+            u.status_usuario,
+            e.nome_fantasia
+        FROM usuario u
+        JOIN empresa e
+        ON u.fk_empresa = e.id
+        WHERE u.email = ? AND u.senha = ?;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);

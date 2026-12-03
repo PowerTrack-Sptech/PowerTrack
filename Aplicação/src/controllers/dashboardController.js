@@ -41,42 +41,48 @@ var dashboardModel = require("../models/dashboardModel")
 
 
 function contarGeradores(req, res) {
-    dashboardModel.contarGeradores()
+    var idEmpresa = req.params.idEmpresa;
+    dashboardModel.contarGeradores(idEmpresa)
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function contarLeituras(req,res) {
-    dashboardModel.contarLeituras()
+    var idEmpresa = req.params.idEmpresa;
+    dashboardModel.contarLeituras(idEmpresa)
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function contarCriticos(req, res) {
-    dashboardModel.contarCriticos()
+    var idEmpresa = req.params.idEmpresa;
+    dashboardModel.contarCriticos(idEmpresa)
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function contarAtencao(req, res) {
-    dashboardModel.contarAtencao()
+    var idEmpresa = req.params.idEmpresa;
+    dashboardModel.contarAtencao(idEmpresa)
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function contarNormal(req, res) {
-    dashboardModel.contarNormal()
+    var idEmpresa = req.params.idEmpresa;
+    dashboardModel.contarNormal(idEmpresa)
         .then(function (resultado) {
             res.status(200).json(resultado);
         });
 }
 
 function listarGeradores(req, res) {
-    dashboardModel.listarGeradores()
+    var idEmpresa = req.params.idEmpresa;
+    dashboardModel.listarGeradores(idEmpresa)
         .then(function (resultado) {
             res.status(200).json(resultado);
         });

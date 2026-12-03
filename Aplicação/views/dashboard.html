@@ -36,7 +36,7 @@
 
     <main class="pagina">
         <div class="titulo-pagina">
-            <h1>Visão dos geradores empresa X</h1>
+            <h1 id="tituloEmpresa"></h1>
             <p>Monitoramento de combustível dos geradores</p>
         </div>
 
@@ -107,35 +107,41 @@
     </main>
 
     <script>
-        fetch("/dashboard/contarGeradores")
+
+        let idEmpresa = sessionStorage.ID_EMPRESA
+
+        document.getElementById("tituloEmpresa").innerHTML =
+            "Visão dos geradores " + sessionStorage.NOME_FANTASIA;
+
+        fetch("/dashboard/contarGeradores/" + idEmpresa)
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalGeradores").innerHTML = dados[0].totalGeradores
                 })
             })
 
-        fetch("/dashboard/contarLeituras")
+        fetch("/dashboard/contarLeituras/" + idEmpresa)
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalLeituras").innerHTML = dados[0].totalLeituras
                 })
             })
 
-        fetch("/dashboard/contarCriticos")
+        fetch("/dashboard/contarCriticos" + idEmpresa)
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalCriticos").innerHTML = dados[0].totalCriticos
                 })
             })
 
-        fetch("/dashboard/contarAtencao")
+        fetch("/dashboard/contarAtencao/" + idEmpresa)
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalAtencao").innerHTML = dados[0].totalAtencao
                 })
             })
 
-        fetch("/dashboard/contarNormal")
+        fetch("/dashboard/contarNormal/" + idEmpresa)
             .then(function (resposta) {
                 resposta.json().then(function (dados) {
                     document.getElementById("totalNormais").innerHTML = dados[0].totalNormais
@@ -143,7 +149,7 @@
             })
 
         function listarGeradores() {
-            fetch("/dashboard/listarGeradores")
+            fetch("/dashboard/listarGeradores/" + idEmpresa)
                 .then(function (resposta) {
                     resposta.json().then(function (dados) {
                         for (let i = 0; i < dados.length; i++) {

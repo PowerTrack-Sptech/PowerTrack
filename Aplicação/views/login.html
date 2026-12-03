@@ -44,7 +44,7 @@
                 <img src="../assets/ICONS_AZUL/email.svg" alt="">
                 <label for="ipt_email">E-mail</label>
                 <br>
-                <input type="text" id="ipt_email" value="" placeholder="Digite o email da academia">
+                <input type="text" id="ipt_email" value="" placeholder="Digite o email do usuário">
                 <br>
                 <img src="../assets/ICONS_AZUL/senha.svg" alt="">
                 <label for="ipt_senha">Senha</label>
@@ -114,6 +114,7 @@
                     sessionStorage.NOME_USUARIO = json.nome;
                     sessionStorage.ID_USUARIO = json.id;
                     sessionStorage.ID_EMPRESA = json.empresaId;
+                    sessionStorage.NOME_FANTASIA = json.nomeEmpresa;
                     console.log("Dados recebidos do login:", json);
                     console.log("ID da empresa:", json.empresaId);
 

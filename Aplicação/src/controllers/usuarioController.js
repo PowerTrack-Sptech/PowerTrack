@@ -25,7 +25,8 @@ function autenticar(req, res) {
                                 nome: resultadoAutenticar[0].nome,
                                 sobrenome: resultadoAutenticar[0].sobrenome,
                                 email: resultadoAutenticar[0].email,
-                                empresaId: resultadoAutenticar[0].fk_empresa
+                                empresaId: resultadoAutenticar[0].fk_empresa,
+                                nomeEmpresa: resultadoAutenticar[0].nome_fantasia
                             });
                         } else {
                             res.status(403).send("Usuário inativo!");

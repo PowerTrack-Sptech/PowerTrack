@@ -1,53 +1,61 @@
 var database = require("../database/config");
 
-function contarGeradores() {
+function contarGeradores(idEmpresa) {
     var instrucaoSql = `
-    SELECT totalGeradores FROM vw_total_geradores;
+    SELECT totalGeradores FROM vw_total_geradores
+    WHERE fk_empresa = ?;
+
     `;
 
-    return database.executar(instrucaoSql);
+    return database.executar(instrucaoSql, [idEmpresa]);
 }
 
-function contarLeituras() {
+function contarLeituras(idEmpresa) {
     var instrucaoSql = `
     SELECT COUNT(*) AS totalLeituras
-    FROM medida;
-    `
+    FROM medida
+    WHERE fk_empresa = ?;
 
-    return database.executar(instrucaoSql)
-}
-
-function contarCriticos() {
-    var instrucaoSql = `
-    SELECT * FROM vw_total_criticos;
     `;
 
-    return database.executar(instrucaoSql);
+    return database.executar(instrucaoSql, [idEmpresa])
 }
 
-function contarAtencao() {
+function contarCriticos(idEmpresa) {
     var instrucaoSql = `
-    SELECT * FROM vw_total_atencao;
+    SELECT * FROM vw_total_criticos
+    WHERE fk_empresa = ?;
     `;
 
-    return database.executar(instrucaoSql);
+    return database.executar(instrucaoSql, [idEmpresa]);
 }
 
-function contarNormal() {
+function contarAtencao(idEmpresa) {
     var instrucaoSql = `
-    SELECT * FROM vw_total_normais;
+    SELECT * FROM vw_total_atencao
+    WHERE fk_empresa = ?;
     `;
 
-    return database.executar(instrucaoSql);
+    return database.executar(instrucaoSql, [idEmpresa]);
 }
 
-function listarGeradores() {
+function contarNormal(idEmpresa) {
+    var instrucaoSql = `
+    SELECT * FROM vw_total_normais
+    WHERE fk_empresa = ?;
+    `;
+
+    return database.executar(instrucaoSql, [idEmpresa]);
+}
+
+function listarGeradores(idEmpresa) {
     var instrucaoSql = `
     SELECT * FROM vw_listagem_geradores
-    ORDER BY percentualCombustivel ASC;
+    ORDER BY percentualCombustivel ASC
+    WHERE fk_empresa = ?;
     `;
 
-    return database.executar(instrucaoSql);
+    return database.executar(instrucaoSql, [idEmpresa]);
 }
 
 module.exports = {
