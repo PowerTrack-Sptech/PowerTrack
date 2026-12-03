@@ -17,27 +17,25 @@
             <li>
                 <img src="../assets/logo.svg" alt="Logo PowerTrack">
             </li>
-            <li><a href="../views/dashboard.html"> <img src="../assets/ICONS_BRANCO/visao_geral.svg" alt="">Visão geral</a></li>
-            <li><a class="ativo" href="#"> <img src="../assets/ICONS_BRANCO/geradores.svg" alt="">Geradores</a></li>
+            <li><a href="../views/dashboard.html"> <img src="../assets/ICONS_BRANCO/visao_geral.svg" alt="">Visão
+                    geral</a></li>
+            <li><a class="ativo" href="cadastro_gerador.html"> <img src="../assets/ICONS_BRANCO/geradores.svg"
+                        alt="">Geradores</a></li>
             <li><a href="index_logado.html"><img src="../assets/ICONS_BRANCO/inicio.svg" alt="">Home</a></li>
-            
+
 
             <li class="perfil-usuario">
-                <img 
-                class="perfil" 
-                src="../assets/logo_sptech_perfil.png"
-                alt="Logo da SPTech">
+                <img class="perfil" src="../assets/logo_sptech_perfil.png" alt="Logo da SPTech">
 
-                <p>     
+                <p>
                     USER 01<br>
                     SPTech
                 </p>
                 </p>
-            
-            <a href="index.html"> 
-                <img src="../assets/ICONS_BRANCO/logout.svg"
-                     alt="">Logout
-                    </a>
+
+                <a href="index.html">
+                    <img src="../assets/ICONS_BRANCO/logout.svg" alt="">Logout
+                </a>
             </li>
         </ul>
     </div>
@@ -56,41 +54,41 @@
                 </div>
 
                 <div class="texto-identidade">
-                    <h2>GER - 6</h2>
-                    <p class="local">Data Center Oliveira</p>
-                    <span class="status-normal">Critico</span>
-                    <p class="nivel">Nivel atual 21%</p>
+                    <h2 id="valor_idGerador">Carregando...</h2>
+                    <p class="local" id="valor_nomeFantasia">Carregando...</p>
+                    <span class="status-normal" id="valor_statusNivel">Carregando...</span>
+                    <p class="nivel" id="valor_nivel">Carregando...</p>
                 </div>
             </div>
 
             <div class="info-resumo">
                 <p class="rotulo">Modelo</p>
-                <p class="valor">VoltForce</p>
+                <p class="valor" id="valor_modelo">Carregando...</p>
             </div>
 
             <div class="info-resumo">
                 <p class="rotulo">Capacidade do Tanque</p>
-                <p class="valor">12.000 Litros</p>
+                <p class="valor" id="valor_capacidade">Carregando...</p>
             </div>
 
             <div class="info-resumo">
                 <p class="rotulo">Sensor</p>
-                <p class="valor">Ativo</p>
+                <p class="valor" id="valor_status">Carregando...</p>
             </div>
 
             <div class="info-resumo">
                 <p class="rotulo">Endereço</p>
-                <p class="valor">Rua Haddock Lobo, 595 - Cerqueiro César - São Paulo</p>
+                <p class="valor" id="valor_endereco">Carregando...</p>
             </div>
 
             <div class="info-resumo">
                 <p class="rotulo">Instalação do sensor</p>
-                <p class="valor">26/10/2026</p>
+                <p class="valor" id="valor_dataInstalacao">Carregando...</p>
             </div>
 
             <div class="info-resumo">
                 <p class="rotulo">Última leitura</p>
-                <p class="valor">15 min atrás</p>
+                <p class="valor" id="valor_ultimaLeitura">Carregando...</p>
             </div>
         </div>
 
@@ -98,7 +96,7 @@
         <div class="linha">
 
             <div class="tabela tabela-alertas">
-                
+
                 <h2>Alertas recentes</h2>
 
                 <div class="cabecalho-alertas">
@@ -152,25 +150,25 @@
             </div>
 
             <div class="painel-grafico">
-                
+
                 <div class="titulo-grafico">
                     <h3>Histórico de nível de combustível</h3>
                 </div>
-                
-                    <div class="legenda">
-                        <div class="legenda-item">
-                            <div class="quadrado verde"></div>
-                            <span>Normal (76% ou mais)</span>
-                        </div>
-                        <div class="legenda-item">
-                            <div class="quadrado amarelo"></div>
-                            <span>Atenção (26% a 75%)</span>
-                        </div>
-                        <div class="legenda-item">
-                            <div class="quadrado vermelho"></div>
-                            <span>Crítico (25% ou menos)</span>
-                        </div>
+
+                <div class="legenda">
+                    <div class="legenda-item">
+                        <div class="quadrado verde"></div>
+                        <span>Normal (76% ou mais)</span>
                     </div>
+                    <div class="legenda-item">
+                        <div class="quadrado amarelo"></div>
+                        <span>Atenção (26% a 75%)</span>
+                    </div>
+                    <div class="legenda-item">
+                        <div class="quadrado vermelho"></div>
+                        <span>Crítico (25% ou menos)</span>
+                    </div>
+                </div>
 
                 <div class="espaco-grafico">
                     <canvas id="combustivelIndividual"></canvas>
@@ -183,13 +181,73 @@
 
     <script>
 
-       
+
         function buscarDetalhes(idGerador) {
-            fetch(`/telaGerador/detalhes/${idGerador}`,{
+            console.log("ID recebido:", idGerador);
+
+            fetch(`/telaGerador/detalhes/${idGerador}`, {
                 method: "GET"
             })
-        }
+                .then(function (resposta) {
 
+                    console.log("Status HTTP:", resposta.status);
+
+                    if (resposta.ok) {
+
+                        return resposta.json().then(function (dados) {
+
+                            console.log("Dados do banco:", dados);
+
+                            if (dados.length > 0) {
+
+                                var gerador = dados[0];
+                                document.getElementById("valor_modelo").innerHTML = gerador.modelo;
+                                document.getElementById("valor_idGerador").innerHTML = gerador.nomeGerador;
+                                document.getElementById("valor_capacidade").innerHTML = Number(gerador.capacidade_tanque_litros).toFixed(0) + " Litros";
+                                document.getElementById("valor_status").innerHTML = gerador.status_sensor;
+                                document.getElementById("valor_dataInstalacao").innerHTML = new Date(gerador.data_instalacao_sensor).toLocaleDateString("pt-BR", {
+                                    timeZone: "America/Sao_Paulo"
+                                });
+                                document.getElementById("valor_nomeFantasia").innerHTML = gerador.nomeEmpresa;
+                                document.getElementById("valor_statusNivel").innerHTML = gerador.statusCombustivel;
+                                document.getElementById("valor_endereco").innerHTML = gerador.logradouro;
+                                document.getElementById("valor_nivel").innerHTML = "Nível atual: " + Number(gerador.percentualCombustivel).toFixed(0) + "%";
+                                if (gerador.minutosDesdeUltimaLeitura == null) {
+                                    document.getElementById("valor_ultimaLeitura").innerHTML = "Sem leitura";
+                                } else {
+                                    document.getElementById("valor_ultimaLeitura").innerHTML =
+                                        gerador.minutosDesdeUltimaLeitura + " min atrás";
+                                }
+
+                            } else {
+
+                                console.log("Gerador não encontrado");
+
+                            }
+
+                        });
+
+                    } else {
+
+                        console.log("Erro ao buscar detalhes do gerador");
+
+                    }
+
+                })
+                .catch(function (erro) {
+
+                    console.log(erro);
+
+                });
+        }
+        var parametros = new URLSearchParams(window.location.search);
+        var idGerador = parametros.get("idGerador");
+
+        if (idGerador) {
+            buscarDetalhes(idGerador);
+        } else {
+            console.log("O endereço da página veio sem o ID do gerador.");
+        }
         const ct = document.getElementById('combustivelIndividual');
 
         new Chart(ct, {
@@ -245,7 +303,7 @@
                             filter: function (item) {
                                 return item.datasetIndex === 0;
                             }
-                            
+
                         }
                     }
                 },
