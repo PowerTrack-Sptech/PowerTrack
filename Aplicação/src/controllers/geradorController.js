@@ -48,8 +48,56 @@ function listar(req, res) {
             res.status(500).send(erro.sqlMessage);
   });;
 }
+function listarEmpresas(req, res) {
+
+    geradorModel.listarEmpresas()
+        .then(function (resultado) {
+            res.status(200).json(resultado);
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).send(erro.sqlMessage);
+        });
+}
+
+function editar(req, res) {
+
+    var id = req.params.id;
+    var nome = req.body.nomeServer;
+    var modelo = req.body.modeloServer;
+    var capacidade = req.body.capacidadeServer;
+    var empresa = req.body.empresaServer;
+    var largura = req.body.larguraServer;
+    var altura = req.body.alturaServer;
+
+    geradorModel.editar(id, nome, modelo, capacidade, largura, altura, empresa)
+        .then(function (resultado) {
+            res.status(200).json(resultado);
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).send(erro.sqlMessage);
+        });
+}
+
+function excluir(req, res) {
+
+    var id = req.params.id;
+
+    geradorModel.excluir(id)
+        .then(function (resultado) {
+            res.status(200).json(resultado);
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).send(erro.sqlMessage);
+        });
+}
 
 module.exports ={
     cadastrar,
-    listar
+    listar,
+    listarEmpresas,
+    editar,
+    excluir
 }

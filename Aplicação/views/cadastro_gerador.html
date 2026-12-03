@@ -79,14 +79,7 @@
                 <div class="campo">
                     <label for="slc_empresa">Empresa</label>
                     <select id="slc_empresa">
-                        <option value="" selected disabled>Selecione uma empresa</option>
-                        <option value="1">Data Center Alpha</option>
-                        <option value="2">Hospital Vida+</option>
-                        <option value="3">Industria Silva</option>
-                        <option value="4">Shopping Central</option>
-                        <option value="5">Universidade São Paulo</option>
-                        <option value="6">Data Center Oliveira</option>
-                        <option value="7">Shopping Paulista</option>
+                        <option value="" selected disabled>Carregando Empresas...</option>
                     </select>
                 </div>
 
@@ -114,25 +107,8 @@
     </main>
 
     <script>
-        let listaGeradores = []
 
         let indiceEdicao = -1
-
-        function atualizarSelect() {
-            let opcoes = ""
-
-            if (listaGeradores.length == 0) {
-                opcoes = `<option value="">Nenhum gerador cadastrado</option>`
-            } else {
-                opcoes = `<option value="">Selecione um gerador</option>`
-
-                for (let i = 0; i < listaGeradores.length; i++) {
-                    opcoes = opcoes + `<option value="${i}">${listaGeradores[i].nome} - ${listaGeradores[i].modelo}</option>`
-                }
-            }
-
-            slc_geradores.innerHTML = opcoes
-        }
 
         function limparCampos() {
             ipt_nome.value = ""
@@ -186,6 +162,8 @@
         }).then(function (resposta) {
             if (resposta.ok) {
                 msg_gerador.innerHTML = `<div class="senhaCerta">Cadastro efetuado com sucesso, ${nome}!</div>`;
+                limparCampos();
+                listarGeradores();
             } else {
                 resposta.text().then(function (erro) {
                 msg_gerador.innerHTML = `<div class="senha">${erro}</div>`;
@@ -197,7 +175,34 @@
         });
     }
 }
-    
+    function listarEmpresas() {
+
+        fetch("/gerador/listarEmpresa")
+        .then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+        })
+        .then(function (empresas) {
+
+            let opcoes = '<option value="">Selecione uma empresa</option>';
+
+            for (let i = 0; i < empresas.length; i++) {
+
+                opcoes += `
+                    <option value="${empresas[i].id}">
+                        ${empresas[i].nome_fantasia}
+                    </option>
+                `;
+            }
+
+            slc_empresa.innerHTML = opcoes;
+
+        })
+        .catch(function (erro) {
+            console.log(erro);
+        });
+}
         function editarGerador() {
             let posicao = slc_geradores.value
 
@@ -220,6 +225,40 @@
                 msg_gerador.innerHTML = `<div class="msg-sucesso">Editando o gerador ${gerador.nome}.</div>`
             }
         }
+
+let listaGeradores = [];
+
+function listarGeradores() {
+
+    fetch("/gerador/listar")
+        .then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+        })
+        .then(function (geradores) {
+
+            listaGeradores = geradores;
+
+            var opcoes = '<option value="">Selecione um gerador</option>';
+
+            for (var i = 0; i < geradores.length; i++) {
+
+                opcoes += `
+                    <option value="${geradores[i].id}">
+                        ${geradores[i].nome} - ${geradores[i].modelo}
+                    </option>
+                `;
+            }
+
+            slc_geradores.innerHTML = opcoes;
+
+        })
+        .catch(function (erro) {
+            console.log(erro);
+        });
+}
+
 
         function excluirGerador() {
             let posicao = slc_geradores.value
@@ -244,6 +283,9 @@
             limparCampos()
             msg_gerador.innerHTML = ""
         }
+
+listarEmpresas();
+listarGeradores();
     </script>
 </body>
 </html>
