@@ -1,41 +1,41 @@
 var database = require("../database/config");
 
-function cadastrar(nome, modelo, capacidade, largura, altura, empresaId) {
+function cadastrar(nome, modelo, capacidade, largura, altura, idEmpresa) {
   
-  var instrucaoSql = `INSERT INTO gerador (nome, modelo, capacidade_tanque_litros, largura_tanque, altura_tanque, fk_empresa)
+  var instrucaoSql = `INSERT INTO gerador (nome, modelo, capacidade_tanque_litros, largura_tanque_cm , altura_tanque_cm, fk_empresa)
 VALUES (?, ?, ?, ?, ?, ?);`;
 
   console.log("Executando a instrução SQL: \n" + instrucaoSql);
   return database.executar(instrucaoSql,[
-    nome, modelo, capacidade, largura, altura, empresaId]);
+    nome, modelo, capacidade, largura, altura, idEmpresa]);
 }
 
-function listar(idUsuario) {
+function listar(idEmpresa) {
   var instrucaoSql = `
-  SELECT u.nome, 
-  u.fk_empresa, 
-  e.id, 
-  e.nome_fantasia, 
-  f.nome_fantasia, 
-  e.cnpj, e.email, 
-  e.telefone_empresa 
-  FROM empresa e 
-  JOIN empresa f ON e.id = f.fk_empresa_fabricante
-  JOIN usuario u ON u.fk_empresa = e.id 
-  WHERE u.id = ?; `;
+     SELECT
+        g.id,
+        g.nome,
+        g.modelo,
+        g.fk_empresa,
+        e.nome_fantasia,
+        e.fk_empresa_fabricante
+        FROM gerador g
+        INNER JOIN empresa e ON g.fk_empresa = e.id
+        WHERE e.fk_empresa_fabricante = ?`;
 
-  return database.executar(instrucaoSql, [idUsuario]);
+  return database.executar(instrucaoSql, [idEmpresa]);
 }
 
-function listarEmpresa() {
+function listarEmpresas(idEmpresa) {
 
     var instrucaoSql = `
-        SELECT id, nome_fantasia
+   SELECT id, nome_fantasia
         FROM empresa
+        WHERE fk_empresa_fabricante = ?
         ORDER BY nome_fantasia;
     `;
 
-    return database.executar(instrucaoSql);
+    return database.executar(instrucaoSql,[idEmpresa]);
 }
 
 function excluirGerador(){
@@ -65,6 +65,6 @@ function editar(id, nome, modelo, capacidade, largura, altura, empresa) {
 module.exports = {
   cadastrar,
   listar,
-  listarEmpresa,
+  listarEmpresas,
   editar
 }

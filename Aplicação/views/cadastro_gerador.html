@@ -128,6 +128,7 @@
             let modelo = ipt_modelo.value.trim()
             let capacidade = Number(ipt_capacidade.value)
             let empresa = slc_empresa.value
+            console.log("ID da empresa selecionada:", empresa);
             let largura = Number(ipt_largura.value)
             let altura = Number(ipt_altura.value)
             let tudoCerto = true
@@ -144,7 +145,7 @@
 
             
             if (tudoCerto == true) {
-               
+                
                 fetch("/gerador/cadastroGerador", {
                 method: "POST",
                 headers: {
@@ -176,15 +177,18 @@
     }
 }
     function listarEmpresas() {
+    let idEmpresa = sessionStorage.ID_EMPRESA;
 
-        fetch("/gerador/listarEmpresa")
+    console.log("ID da empresa fabricante:", idEmpresa);
+
+        fetch("/gerador/listarEmpresas/" + idEmpresa)
         .then(function (resposta) {
             if (resposta.ok) {
                 return resposta.json();
             }
         })
         .then(function (empresas) {
-
+            console.log("Resultado do banco:", empresas);
             let opcoes = '<option value="">Selecione uma empresa</option>';
 
             for (let i = 0; i < empresas.length; i++) {
@@ -229,8 +233,8 @@
 let listaGeradores = [];
 
 function listarGeradores() {
-
-    fetch("/gerador/listar")
+  let idEmpresa = sessionStorage.ID_EMPRESA;
+    fetch("/gerador/listar/" + idEmpresa)
         .then(function (resposta) {
             if (resposta.ok) {
                 return resposta.json();
@@ -245,7 +249,7 @@ function listarGeradores() {
             for (var i = 0; i < geradores.length; i++) {
 
                 opcoes += `
-                    <option value="${geradores[i].id}">
+                    <option value="${i}">
                         ${geradores[i].nome} - ${geradores[i].modelo}
                     </option>
                 `;

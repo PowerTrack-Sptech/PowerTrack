@@ -24,11 +24,11 @@ function cadastrar(req, res) {
     res.status(400).send("altura está undefined!");
   } 
   else {
-    geradorModel.cadastrar(nome, modelo, capacidade, empresa, largura, altura)
-      .then((resultado) => {
-        res.status(201).json(resultado);
+    geradorModel.cadastrar(nome, modelo, capacidade, largura, altura, empresa) 
+      .then(function (resultado) {
+            res.status(200).json(resultado);
       }
-      ).catch((erro) => {
+      ).catch(function(erro){
         console.log(erro);
         console.log(
           "\nHouve um erro ao realizar o cadastro! Erro: ",
@@ -40,17 +40,24 @@ function cadastrar(req, res) {
 }
 
 function listar(req, res) {
-  geradorModel.listar().then((resultado) => {
-    res.status(200).json(resultado);
+  var idEmpresa = req.params.idEmpresa;
+  
+  console.log("ID recebido no Controller:", idEmpresa);
+  console.log("Tipo do ID:", typeof idEmpresa);
+  geradorModel.listar(idEmpresa)
+  .then(function (resultado) {
+  console.log("Geradores encontrados:", resultado);
+  res.status(200).json(resultado);
   })
    .catch(function (erro) {
+      console.log("Geradores encontrados:", resultado);
             console.log(erro);
             res.status(500).send(erro.sqlMessage);
   });;
 }
 function listarEmpresas(req, res) {
-
-    geradorModel.listarEmpresas()
+   var idEmpresa = req.params.idEmpresa;
+    geradorModel.listarEmpresas(idEmpresa)
         .then(function (resultado) {
             res.status(200).json(resultado);
         })
@@ -70,7 +77,7 @@ function editar(req, res) {
     var largura = req.body.larguraServer;
     var altura = req.body.alturaServer;
 
-    geradorModel.editar(id, nome, modelo, capacidade, largura, altura, empresa)
+    geradorModel.editar(id, nome, modelo, capacidade, largura, altura, empresa) 
         .then(function (resultado) {
             res.status(200).json(resultado);
         })
