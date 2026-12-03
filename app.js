@@ -18,8 +18,10 @@ var app = express();
 
 var indexRouter = require("./Aplicação/src/routes/index");
 var usuarioRouter = require("./Aplicação/src/routes/usuario");
+
 var telaGeradorRouter = require("./Aplicação/src/routes/telaGerador");
 var geradorRouter = require("./Aplicação/src/routes/gerador");
+
 var dashboardRouter = require("./Aplicação/src/routes/dashboard")
 
 app.use(express.json());
@@ -30,6 +32,7 @@ app.use(cors());
 
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
+app.use("/dashboard", dashboardRouter);
 
 app.use("/telaGerador", telaGeradorRouter);
 

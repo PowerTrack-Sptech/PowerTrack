@@ -3,6 +3,7 @@
 
     var dashboardController = require("../controllers/dashboardController");
 
+
     // router.get("/listarIndicadores", function (req, res) {
     //     dashboardController.listarIndicadores(req, res)
     // })
@@ -30,5 +31,9 @@
     router.get("/listarGeradores/:idEmpresa", function (req, res) {
         dashboardController.listarGeradores(req, res);
     });
+
+    router.get("/listarIndicadores", function (req, res) {
+        dashboardController.listarIndicadores(req, res)
+    })
 
     module.exports = router

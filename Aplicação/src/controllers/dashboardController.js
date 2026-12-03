@@ -1,5 +1,6 @@
 var dashboardModel = require("../models/dashboardModel")
 
+
 // function listarIndicadores(req, res) {
 //     let geradoresMonitorados 
 //     let geradoresCriticos

@@ -1,5 +1,6 @@
 var database = require("../database/config");
 
+
 function contarGeradores(idEmpresa) {
     var instrucaoSql = `
     SELECT totalGeradores FROM vw_total_geradores
@@ -56,6 +57,7 @@ function listarGeradores(idEmpresa) {
     `;
 
     return database.executar(instrucaoSql, [idEmpresa]);
+
 }
 
 module.exports = {
