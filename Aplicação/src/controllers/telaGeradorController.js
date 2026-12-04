@@ -19,6 +19,24 @@ function buscarDetalhes(req, res) {
         });
 }
 
+function listarLeituras(req, res) {
+    var idGerador = req.params.idGerador;
+
+    telaGeradorModel.listarLeituras(idGerador)
+        .then(function (resultado) {
+
+            res.status(200).json(resultado)
+
+        })
+        .catch(function (erro) {
+
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage);
+
+        });
+}
+
 module.exports = {
-    buscarDetalhes
+    buscarDetalhes,
+    listarLeituras
 };

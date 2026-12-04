@@ -1,5 +1,4 @@
 CREATE DATABASE PowerTrack;
-DROP DATABASE PowerTrack;
 
 USE PowerTrack;
 

@@ -25,14 +25,6 @@
 
 
             <li class="perfil-usuario">
-                <img class="perfil" src="../assets/logo_sptech_perfil.png" alt="Logo da SPTech">
-
-                <p>
-                    USER 01<br>
-                    SPTech
-                </p>
-                </p>
-
                 <a href="index.html">
                     <img src="../assets/ICONS_BRANCO/logout.svg" alt="">Logout
                 </a>
@@ -44,7 +36,7 @@
 
         <div class="titulo-pagina">
             <h1>Histórico do Gerador</h1>
-            <p>Detalhes, Medições e Alertas GER - 6</p>
+            <p id="subtituloGerador">Detalhes, Medições e Alertas</p>
         </div>
 
         <div class="resumo-gerador">
@@ -97,7 +89,7 @@
 
             <div class="tabela tabela-alertas">
 
-                <h2>Alertas recentes</h2>
+                <h3>Histórico e Status de Leituras </h3>
 
                 <div class="cabecalho-alertas">
                     <p>Data e hora</p>
@@ -106,46 +98,8 @@
                     <p>Status</p>
                 </div>
 
-                <div class="item-alerta">
-                    <p class="data-hora">26/10 21:00</p>
-                    <p>GER - 6</p>
-                    <p>21%</p>
-                    <p class="alertas"> <img src="../assets/ALERTAS/selo_critico.svg" alt="">
-                </div>
+                <div id="listaLeituras">
 
-                <div class="item-alerta">
-                    <p class="data-hora">26/10 20:30</p>
-                    <p>GER - 6</p>
-                    <p>35%</p>
-                    <p class="alertas"> <img src="../assets/ALERTAS/selo_atencao.svg" alt="">
-                </div>
-
-                <div class="item-alerta">
-                    <p class="data-hora">26/10 20:00</p>
-                    <p>GER - 6</p>
-                    <p>52%</p>
-                    <p class="alertas"> <img src="../assets/ALERTAS/selo_atencao.svg" alt="">
-                </div>
-
-                <div class="item-alerta">
-                    <p class="data-hora">26/10 19:30</p>
-                    <p>GER - 6</p>
-                    <p>66%</p>
-                    <p class="alertas"> <img src="../assets/ALERTAS/selo_atencao.svg" alt="">
-                </div>
-
-                <div class="item-alerta">
-                    <p class="data-hora">26/10 19:00</p>
-                    <p>GER - 6</p>
-                    <p>76%</p>
-                    <p class="alertas"> <img src="../assets/ALERTAS/selo_normal.svg" alt="">
-                </div>
-
-                <div class="item-alerta">
-                    <p class="data-hora">26/10 18:30</p>
-                    <p>GER - 6</p>
-                    <p>80%</p>
-                    <p class="alertas"> <img src="../assets/ALERTAS/selo_normal.svg" alt="">
                 </div>
             </div>
 
@@ -201,6 +155,7 @@
                             if (dados.length > 0) {
 
                                 var gerador = dados[0];
+                                document.getElementById("subtituloGerador").innerHTML = "Detalhes, Medições e Alertas " + gerador.nomeGerador;
                                 document.getElementById("valor_modelo").innerHTML = gerador.modelo;
                                 document.getElementById("valor_idGerador").innerHTML = gerador.nomeGerador;
                                 document.getElementById("valor_capacidade").innerHTML = Number(gerador.capacidade_tanque_litros).toFixed(0) + " Litros";
@@ -210,7 +165,7 @@
                                 });
                                 document.getElementById("valor_nomeFantasia").innerHTML = gerador.nomeEmpresa;
                                 document.getElementById("valor_statusNivel").innerHTML = gerador.statusCombustivel;
-                                document.getElementById("valor_endereco").innerHTML = gerador.logradouro;
+                                document.getElementById("valor_endereco").innerHTML = gerador.logradouro + ' , ' + gerador.numero + ' - ' + gerador.bairro + ' - ' + gerador.cidade;
                                 document.getElementById("valor_nivel").innerHTML = "Nível atual: " + Number(gerador.percentualCombustivel).toFixed(0) + "%";
                                 if (gerador.minutosDesdeUltimaLeitura == null) {
                                     document.getElementById("valor_ultimaLeitura").innerHTML = "Sem leitura";
@@ -240,92 +195,170 @@
 
                 });
         }
+
         var parametros = new URLSearchParams(window.location.search);
         var idGerador = parametros.get("idGerador");
 
         if (idGerador) {
             buscarDetalhes(idGerador);
+            listarLeituras(idGerador)
         } else {
             console.log("O endereço da página veio sem o ID do gerador.");
         }
         const ct = document.getElementById('combustivelIndividual');
 
-        new Chart(ct, {
-            type: 'line',
-            data: {
-                labels: ['18:30', '19:00', '19:30', '20:00', '20:30', '21:00'],
-                datasets: [{
-                    label: 'GER - 6',
-                    data: [80, 76, 66, 52, 35, 21],
-                    borderWidth: 3,
-                    borderColor: '#1774FF',
-                    tension: 0.1,
-                    fill: true,
-                    pointRadius: 2,
-                    order: 2
-                },
-                {
-                    data: [25, 25, 25, 25, 25, 25, 25],
-                    borderWidth: 2,
-                    borderColor: '#D31B1B',
-                    tension: 0.1,
-                    backgroundColor: '#D31B1B',
-                    pointRadius: 0,
-                    borderDash: [10, 10],
-                    order: 1,
-                    legend: {
-                        display: false
-                    }
+        function listarLeituras(idGerador) {
+            fetch(`/telaGerador/leituras/${idGerador}`, {
+                method: "GET"
+            })
+                .then(function (resposta) {
 
-                },
-                {
-                    data: [76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76],
-                    borderWidth: 2,
-                    borderColor: '#FFC005',
-                    tension: 0.1,
-                    backgroundColor: '#FFC005',
-                    pointRadius: 0,
-                    borderDash: [10, 10],
-                    order: 1
-                    ,
-                    legend: {
-                        display: false
-                    }
+                    console.log("Status HTTP:", resposta.status);
 
-                },]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        labels: {
-                            filter: function (item) {
-                                return item.datasetIndex === 0;
+                    if (resposta.ok) {
+
+                        return resposta.json().then(function (dados) {
+
+                            console.log("Dados do banco:", dados);
+
+                            let lista = document.getElementById("listaLeituras")
+                            let html = ''
+
+                            for (let i = 0; i < dados.length; i++) {
+                                let data = new Date(dados[i].dataMedicao).toLocaleString("pt-BR").replace(",", "");
+                                let gerador = dados[i].nomeGerador
+                                let nivel = Number(dados[i].percentualCombustivel);
+                                let status = dados[i].statusCombustivel
+
+                                let imagemStatus = ''
+                                let corStatus = ''
+
+                                if (status == "Crítico") {
+                                    corStatus = "vermelho"
+                                    imagemStatus = "../assets/ALERTAS/selo_critico.svg"
+                                } else if (status == "Atenção") {
+                                    corStatus = "amarelo"
+                                    imagemStatus = "../assets/ALERTAS/selo_atencao.svg"
+                                } else {
+                                    corStatus = "verde"
+                                    imagemStatus = "../assets/ALERTAS/selo_normal.svg"
+                                }
+
+                                html += `
+                                    <div class="item-alerta">
+                                    <p class="data-hora">${data}</p>
+                                    <p>${gerador}</p>
+                                    <p>${nivel}%</p>
+                                    <p class="alertas">
+                                    <img src="${imagemStatus}" alt=""></p>
+                                    </div>
+                                `;
                             }
 
-                        }
+                            lista.innerHTML = html;
+
+                            let horariosGrafico = [];
+                            let niveisGrafico = [];
+
+                            let nomeGerador = dados[0].nomeGerador;
+                            for (let i = dados.length - 1; i >= 0; i--) {
+                                let horas = new Date(dados[i].dataMedicao).toLocaleTimeString("pt-BR", {
+                                    hour: "2-digit",
+                                    minute: "2-digit"
+                                });
+                                horariosGrafico.push(horas)
+                                let nivel = Number(dados[i].percentualCombustivel)
+                                niveisGrafico.push(nivel)
+
+                            }
+                            
+                            new Chart(ct, {
+                                type: 'line',
+                                data: {
+                                    labels: horariosGrafico,
+                                    datasets: [{
+                                        label: nomeGerador,
+                                        data: niveisGrafico,
+                                        borderWidth: 3,
+                                        borderColor: '#1774FF',
+                                        tension: 0.1,
+                                        fill: true,
+                                        pointRadius: 2,
+                                        order: 2
+                                    },
+                                    {
+                                        data: [25, 25, 25, 25, 25, 25, 25],
+                                        borderWidth: 2,
+                                        borderColor: '#D31B1B',
+                                        tension: 0.1,
+                                        backgroundColor: '#D31B1B',
+                                        pointRadius: 0,
+                                        borderDash: [10, 10],
+                                        order: 1,
+                                        legend: {
+                                            display: false
+                                        }
+                    
+                                    },
+                                    {
+                                        data: [75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75],
+                                        borderWidth: 2,
+                                        borderColor: '#FFC005',
+                                        tension: 0.1,
+                                        backgroundColor: '#FFC005',
+                                        pointRadius: 0,
+                                        borderDash: [10, 10],
+                                        order: 1
+                                        ,
+                                        legend: {
+                                            display: false
+                                        }
+                    
+                                    },]
+                                },
+                                options: {
+                                    responsive: true,
+                                    maintainAspectRatio: false,
+                                    plugins: {
+                                        legend: {
+                                            labels: {
+                                                filter: function (item) {
+                                                    return item.datasetIndex === 0;
+                                                }
+                    
+                                            }
+                                        }
+                                    },
+                    
+                    
+                                    scales: {
+                                        y: {
+                                            max: 100,
+                                            min: 0,
+                                            ticks: {
+                                                stepSize: 25
+                                            }
+                                        },
+                                        x: {
+                                            ticks: {
+                                                stepSize: 30
+                                            }
+                    
+                                        }
+                                    }
+                                }
+                            });
+
+                        })
                     }
-                },
+                })
+                .catch(function (erro) {
 
+                    console.log(erro);
 
-                scales: {
-                    y: {
-                        max: 100,
-                        min: 0,
-                        ticks: {
-                            stepSize: 25
-                        }
-                    },
-                    x: {
-                        ticks: {
-                            stepSize: 30
-                        }
+                });
+        }
 
-                    }
-                }
-            }
-        });
     </script>
 
 </body>
