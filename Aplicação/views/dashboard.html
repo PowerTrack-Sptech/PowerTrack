@@ -188,6 +188,10 @@
 
                         let total = dados.length
 
+                         var paginacao = {};
+                             var tempo = {};
+
+       
                         let porcentagemCriticos = (dados.filter(g => g.statusCombustivel == "Crítico").length / total) * 100
                         let porcentagemAtencao = (dados.filter(g => g.statusCombustivel == "Atenção").length / total) * 100
                         let porcentagemNormais = (dados.filter(g => g.statusCombustivel == "Normal").length / total) * 100
@@ -198,7 +202,10 @@
                 })
         }
 
+        
+
         listarGeradores()
+        obterDados(sensorAnalogico, '')
     </script>
 </body>
 
